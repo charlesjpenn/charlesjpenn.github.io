@@ -63,9 +63,9 @@
     scope.querySelectorAll('[data-demo="saybuild"]').forEach(root => {
       const db = root.querySelector('.db'), insight = root.querySelector('.insight'), tabs = [...root.querySelectorAll('.sv-tabs button')];
       const firms = ['Firm A', 'Firm B', 'Firm C', 'Firm D', 'Firm E'];
-      const sets = {   // real scores, firms anonymised (research/say-vs-build/results), 0-100 shown on a 50-100 axis
-        funds: { say: [89.6, 96.7, 83.8, 87.4, 92.5], built: [91.8, 85.5, 85.1, 95.6, 96.8], note: 'Firm B says more about funds than it has built so far. Firms D and E have built more than they talk about.' },
-        restructuring: { say: [88.2, 80.2, 86.9, 80.1, 73.7], built: [91.6, 56.4, 79.7, 93.8, 68.5], note: 'Firm B talks about restructuring far more than it has hired for it. Firm D has quietly built more than it says.' }
+      const sets = {   // illustrative, invented figures (not real firms or real scores), shown on a 50-100 axis
+        funds: { say: [90, 80, 95, 70, 85], built: [85, 80, 60, 75, 90], note: 'Firm C talks about funds more than anyone, yet hired the fewest funds partners. Firm E is quietly building.' },
+        restructuring: { say: [60, 95, 65, 85, 70], built: [90, 70, 65, 85, 60], note: 'Firm A barely mentions restructuring but is hiring heavily. That is where a search firm should be calling.' }
       };
       db.innerHTML = firms.map(f => `<div class="db-row"><span>${f}</span><div class="db-track"><i class="db-line"></i><i class="db-dot said"></i><i class="db-dot built"></i></div></div>`).join('');
       const rows = [...db.querySelectorAll('.db-row')];
