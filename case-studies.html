@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case studies · Charles Penn</title>
+<meta name="description" content="Case studies Charles Penn has researched: the question, his answer, and his thinking behind it.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" rel="stylesheet">
+<link href="assets/section.css?v=14" rel="stylesheet">
+<style>
+/* Strategy work colour, same variables as the generated section pages */
+:root{--sec-bg:#343a46;--sec-fg:#e6e8ee;--sec-muted:#b8bfcc}
+/* case list: rule-separated rows that open to show the thinking */
+.cases{padding:0 var(--side) clamp(64px,8vw,120px)}
+.case{border-bottom:1px solid var(--rule)}
+.case[hidden]{display:none}
+.case summary{list-style:none;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:16px 40px;align-items:center;padding:clamp(24px,3vw,36px) 0;cursor:pointer}
+.case summary::-webkit-details-marker{display:none}
+.case h2{font-size:clamp(1.6rem,2.8vw,2.4rem);transition:color .2s}
+.case summary:hover h2{color:var(--green)}
+.case .ctx{color:var(--ink-2);font-size:15.5px}
+.case .tag{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:var(--pill);border:1px solid var(--rule);color:var(--ink-2);font-size:13px;font-weight:500;margin-top:8px;margin-right:6px}
+.case .tog{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;font-size:20px;transition:transform .3s var(--ease),background-color .2s,color .2s,border-color .2s}
+.case summary:hover .tog{border-color:var(--green);color:var(--green)}
+.case[open] .tog{transform:rotate(45deg);background:var(--green);border-color:var(--green);color:#fff}
+.case .body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);padding:0 0 clamp(28px,4vw,48px)}
+.case .body h3{font-family:var(--f-body);font-size:13.5px;font-weight:600;color:var(--green);letter-spacing:0;margin-bottom:8px}
+.case .body p{color:var(--ink);font-size:16px;max-width:44ch}
+.case .body .read{grid-column:1/-1;display:inline-flex;gap:8px;align-items:center;font-weight:500;color:var(--green);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;justify-self:start}
+.cases .empty{padding:48px 0}
+@media (prefers-reduced-motion:reduce){.case .tog{transition:none}}
+@media (max-width:960px){
+  .case summary{grid-template-columns:minmax(0,1fr) auto}
+  .case .ctx{grid-column:1;grid-row:2}
+  .case .tog{grid-column:2;grid-row:1}
+  .case .body{grid-template-columns:minmax(0,1fr)}
+}
+.case .cimg{grid-column:1/-1;margin:0}.case .cimg img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--rule)}.case .cimg figcaption{font-size:13.5px;color:var(--ink-2);margin-top:8px}
+.case .cimg.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.case .cimg.two figcaption{grid-column:1/-1;margin-top:0}
+@media (min-width:961px){.case .role{grid-column:1}.case .facts{grid-column:2/-1}}.case .facts ul{margin:0;padding-left:20px;display:grid;gap:7px;list-style:disc}.case .facts li::marker{color:var(--green)}.case .facts li{font-size:15.5px;color:var(--ink);max-width:70ch}
+@media (max-width:600px){.case .cimg.two{grid-template-columns:1fr}}
+.case .cimg.gal{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto auto;gap:12px}.case .cimg.gal .main{grid-row:1/3}.case .cimg.gal figcaption{grid-column:1/-1;margin-top:0}
+@media (max-width:600px){.case .cimg.gal{grid-template-columns:1fr}.case .cimg.gal .main{grid-row:auto}}
+.case .body p,.case .facts li{text-align:justify;text-justify:inter-word;hyphens:manual;-webkit-hyphens:manual;text-wrap:wrap}.case .body p{max-width:none}.case .facts li{max-width:none}@media (max-width:960px){.case .body>div{max-width:72ch}}
+.case{scroll-margin-top:150px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Charles Penn, home">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#003c33"/><path d="M8 19.5V8.5h4.2c2.4 0 3.8 1.3 3.8 3.4s-1.4 3.4-3.8 3.4H10.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="19" r="1.8" fill="#a8cfc4"/></svg>
+      Charles Penn
+    </a>
+    <nav class="menu" aria-label="Main"><a href="index.html#work">Work</a><a href="case-studies.html" aria-current="page">Case studies</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+    <a class="btn btn-ink" href="index.html#contact">Contact</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="head" aria-labelledby="title">
+    <a class="back" href="index.html#work"><i class="ti ti-arrow-left" aria-hidden="true"></i>Back to all work</a>
+    <div class="t">
+      <h1 id="title">Case studies</h1>
+      <div class="side"><p>Companies and markets I’ve researched. For each one: the question, my answer, and the thinking behind it.</p><p class="count"><b>7</b>case studies</p></div>
+    </div>
+    <nav class="switch" aria-label="Sections"><a href="stratalegal.html">Stratalegal tools</a><a href="agents.html">Agents and automation</a><a href="ventures.html">Ventures</a><a href="case-studies.html" aria-current="page">Strategy work</a><a href="modelling.html">Trading and modelling</a><a href="games.html">Games</a></nav>
+  </section>
+
+  <nav class="bar" aria-label="Filter case studies"><div class="filters" id="filters" role="group">
+      <button type="button" aria-pressed="true" data-f="all">All<small>7</small></button>
+      <button type="button" aria-pressed="false" data-f="gtm">Market entry and go-to-market<small>2</small></button>
+      <button type="button" aria-pressed="false" data-f="strategy">Corporate strategy<small>2</small></button>
+      <button type="button" aria-pressed="false" data-f="value">Valuation and M&amp;A<small>2</small></button>
+      <button type="button" aria-pressed="false" data-f="policy">Policy<small>1</small></button>
+  </div></nav>
+
+  <section class="cases" id="cases" aria-label="Case studies">
+    <details class="case" id="denza" data-c="gtm">
+      <summary><div><h2>Denza (BYD) Spain launch</h2><span class="tag">Go-to-market</span><span class="tag">Team of five</span></div><p class="ctx">Go-to-market strategy for BYD’s premium EV brand in Spain. IE Business Impact Lab.</p><span class="tog" aria-hidden="true"><i class="ti ti-plus"></i></span></summary>
+      <div class="body"><figure class="cimg gal"><img class="main" src="img/cases/denza-s5.jpg" alt="Denza is here to change the game: the strategy on one slide" width="1600" height="900" loading="lazy"><img src="img/cases/denza-s11b.jpg" alt="Spain’s path to becoming Denza’s European operating template" width="1600" height="900" loading="lazy"><img src="img/cases/denza-s12.jpg" alt="The numbers behind the bet" width="1600" height="900" loading="lazy"><figcaption>Our strategy on one slide, the six-year roadmap from setup to scale, and the numbers behind the bet.</figcaption></figure><div><h3>The question</h3><p>How can Denza go from almost no brand awareness to a distinctive presence in Spain’s crowded premium car market, and lay the base to scale across Europe?</p></div><div><h3>My answer</h3><p>Premium should be earned through experience, not inherited through a badge. We built the launch on three pillars: a flagship showroom first, worry-free ownership, and prestigious partnerships, with Spain as Denza’s template for Europe. The six-year plan takes awareness from 7% to 40% by 2028 and, in the base case, returns an NPV of €15.3M with payback in year 4.</p></div><div><h3>My thoughts</h3><p>Our own survey showed only 7% of people knew the brand. That taught me premium cannot be bought with advertising alone: the real choice was between a fast national push and a slower, flagship-first launch built on the ownership experience.</p></div><div class="role"><h3>My role</h3><p>Co-Head of the Project and Head of External Relations, in a team of five. I also led the research on what “premium” means to buyers today and whether fast charging changes the decision to buy, and wrote the ownership story.</p></div><div class="facts"><h3>Key facts</h3><ul><li>Our own survey: only 7% of people knew Denza, and 33% would consider buying a Chinese car</li><li>Tesla ending the Model S and X in 2026 leaves the €80k to €120k premium electric slot open</li><li>34 dedicated fast chargers on Spain’s main routes so owners can use Flash Charging</li><li>Target: brand awareness from 7% to 40% by 2028, with Spain as the template for Europe</li><li>2,236 cars over five years. Base case: NPV of €15.3M, IRR of 17.3%, payback in year 4</li><li>A six-channel campaign, with a padel club network and South Summit as lead partnerships</li><li>We delivered a CEO memo, a board presentation and a working MVP, scored 4.5 out of 5, and the company went on to implement the strategy</li></ul></div></div>
+    </details>
+    <details class="case" id="pegassi" data-c="strategy">
+      <summary><div><h2>Pegassi</h2><span class="tag">Capstone</span><span class="tag">Simulation</span><span class="tag">Team of six</span></div><p class="ctx">PraxisMMT capstone: running a car maker in a team simulation over seven years, with CEO decks and finance packs.</p><span class="tog" aria-hidden="true"><i class="ti ti-plus"></i></span></summary>
+      <div class="body"><figure class="cimg"><img src="img/cases/pegassi-title.jpg" alt="The title slide of our final presentation: 1.91M cars in Year 6, 32.7% share, best-seller in 3 of 6 segments." width="1600" height="900" loading="lazy"><figcaption>The title slide of our final presentation: 1.91M cars in Year 6, 32.7% share, best-seller in 3 of 6 segments.</figcaption></figure><div><h3>The question</h3><p>How should a challenger car maker in Europe and North America win 30% of the challengers’ sales, beat the average return on equity, and reach a perceived quality of 9.0?</p></div><div><h3>My answer</h3><p>We moved from premium pricing to best value, then to a push for reach and volume. We finished with a 32.7% share, second of four, and a perceived quality of 10, meeting both targets, but missed on return on equity. As finance lead, our Year 7 plan was to build only cars that sell and turn stock back into cash.</p></div><div><h3>My thoughts</h3><p>Leading finance, I watched rising sales hide a growing pile of unsold stock. The lesson I took away is that stock is debt: past a certain point, buying more volume costs more in margin than it brings in.</p></div><div class="role"><h3>My role</h3><p>Finance lead and Vice-Strategist, in a team of six.</p></div><div class="facts"><h3>Key facts</h3><ul><li>Year 6: 1.91 million cars sold, 3.2 times Year 5, with the best-selling model in 3 of 6 segments</li><li>Year 3: 240,000 buyers turned away while 345,000 built cars went unsold</li><li>Year 6: buyers chose 73% petrol cars, but we built only 49% petrol</li><li>Once dealers lost more than about €0.4M each, their service rating fell below 5</li><li>Year 7 plan: advertising cut to €5B and net obligations down by about €23B</li><li>Our five lessons ended with one rule: stock is debt</li></ul></div></div>
+    </details>
+    <details class="case" id="mims" data-c="gtm">
+      <summary><div><h2>MIMS US entry</h2><span class="tag">Non-market strategy</span><span class="tag">CEO memo</span></div><p class="ctx">A CEO memo on entering the US market with a medical glucose monitor. Group project.</p><span class="tog" aria-hidden="true"><i class="ti ti-plus"></i></span></summary>
+      <div class="body"><figure class="cimg"><img src="img/cases/mims-title.jpg" alt="The title slide of our CEO memo presentation." width="1600" height="900" loading="lazy"><figcaption>The title slide of our CEO memo presentation.</figcaption></figure><div><h3>The question</h3><p>Which non-market arena should the company invest in to win FDA clearance for its glucose monitor, and build a US foothold the two dominant incumbents cannot easily contest?</p></div><div><h3>My answer</h3><p>Change the game. Launch a simpler wellness product first, 12 to 18 months before filing for the monitor, to build familiarity with the regulator, align with the deregulation agenda and partner with patient groups. A review at month 12, with three clear tripwires, decides whether to go ahead or fall back to the standard route.</p></div><div><h3>My thoughts</h3><p>The key insight was not to fight the incumbents where their lobbying is strongest, but to win the social arena they had left open.</p></div><div class="role"><h3>My role</h3><p>Co-author of the CEO memo and co-presenter, in a group project.</p></div><div class="facts"><h3>Key facts</h3><ul><li>The US glucose monitoring market grows from $6.3B in 2025 to $7.4B in 2026, and two incumbents hold about 90%</li><li>Three options compared: play by the book (€0.6M to €1.3M), a US manufacturing partner (€9M to €28M), or change the game (€4M to €13M)</li><li>Our estimated chances of clearance: 25%, 55% and 70%</li><li>The window comes from two recent rule changes, on real-world evidence and on general wellness products</li><li>Three tripwires at month 12: an FDA pre-submission meeting, deregulation holding, and two or more patient group partnerships</li><li>The memo maps the incumbents’ likely counter-moves against our defences</li></ul></div></div>
+    </details>
+    <details class="case" id="eu-ai" data-c="policy">
+      <summary><div><h2>Can the EU lead in AI and hit its climate goals?</h2><span class="tag">Policy</span><span class="tag">Pecha Kucha</span></div><p class="ctx">A 20-slide Pecha Kucha, using the data-centre company DATA4 as the proof case. Group project at emlyon business school.</p><span class="tog" aria-hidden="true"><i class="ti ti-plus"></i></span></summary>
+      <div class="body"><figure class="cimg"><img src="img/cases/eu-title.jpg" alt="The title slide: AI leader or climate leader?" width="1600" height="900" loading="lazy"><figcaption>The title slide: AI leader or climate leader?</figcaption></figure><div><h3>The question</h3><p>Can the EU lead the AI revolution and still achieve its climate ambitions?</p></div><div><h3>My answer</h3><p>Yes, if clean energy becomes the EU’s AI advantage. Rather than chase races it has already lost, such as frontier models, private capital and chips, the EU should own low-carbon, sovereign and accountable computing, built on one of the cleanest grids in the industrialised world.</p></div><div><h3>My thoughts</h3><p>The turning point was reframing the question: the EU will not win the frontier-model race, but its clean grid makes sustainable computing a race it can lead.</p></div><div class="role"><h3>My role</h3><p>Researcher and presenter, in a group project.</p></div><div class="facts"><h3>Key facts</h3><ul><li>EU targets: emissions down 55% and 42.5% renewables by 2030, climate neutral by 2050</li><li>AI models released in 2025: US 50, China 30, EU 2</li><li>Private AI investment: US $286bn, China $12.4bn, EU $20.9bn</li><li>71% of EU electricity came from clean sources in 2025: 48% renewables and 23% nuclear</li><li>EU data-centre electricity demand is set to rise 70% from 2024 to 2030</li><li>DATA4: €20bn of planned EU investment across 10 campuses, with 1.5 GW of secured power</li></ul></div></div>
+    </details>
+    <details class="case" id="nintendo" data-c="strategy">
+      <summary><div><h2>Nintendo</h2><span class="tag">Corporate strategy</span><span class="tag">Solo</span></div><p class="ctx">A strategy review of Nintendo at the end of the 8-bit era, for the Consulting Skills elective.</p><span class="tog" aria-hidden="true"><i class="ti ti-plus"></i></span></summary>
+      <div class="body"><figure class="cimg"><img src="img/cases/nintendo-title.jpg" alt="The title slide of my Nintendo strategy review." width="1600" height="900" loading="lazy"><figcaption>The title slide of my Nintendo strategy review.</figcaption></figure><div><h3>The question</h3><p>How can Nintendo stay number one as its 8-bit console era matures, and as partners and regulators push back on how tightly it controls the market?</p></div><div><h3>My answer</h3><p>Nintendo has to shift from winning by control to winning by pull: lead the next generation as the platform that game makers and retailers choose, not one they tolerate. Growth has to come from new players, such as teenagers, adults and handheld users, and from moving its installed base to the next generation.</p></div><div><h3>My thoughts</h3><p>The control levers that made Nintendo dominant were the same ones turning partners against it. The lesson I took is that a market leader’s next move often means loosening the grip that got it there.</p></div><div class="role"><h3>My role</h3><p>Sole author.</p></div><div class="facts"><h3>Key facts</h3><ul><li>US console sales peaked at 9.1 million in 1989, then fell 26% in 1990</li><li>In Japan, sales were down two-thirds from their 1986 peak</li><li>About one in three homes in Japan and the US already owned a system</li><li>Six control levers held the system together, including a lock-out chip and licensing fees of about $14 a cartridge</li><li>Game Boy opened a new segment, reaching older players and selling 32 million by 1992</li><li>Built on the strategy pyramid: why, ambition, where to play, how to win</li></ul></div></div>
+    </details>
+    <details class="case" id="ferrari" data-c="value">
+      <summary><div><h2>Ferrari valuation</h2><span class="tag">Valuation</span><span class="tag">Financial model</span><span class="tag">Team of six</span></div><p class="ctx">A financial model and valuation of Ferrari for its largest shareholder, Exor. IE valuation elective.</p><span class="tog" aria-hidden="true"><i class="ti ti-plus"></i></span></summary>
+      <div class="body"><figure class="cimg"><img src="img/cases/ferrari-cover.jpg" alt="Our valuation in one picture: worth €195 a share against a market price of €381." width="1600" height="900" loading="lazy"><figcaption>Our valuation in one picture: worth €195 a share against a market price of €381.</figcaption></figure><div><h3>The question</h3><p>Should Exor sell part of its Ferrari stake now, and at what price?</p></div><div><h3>My answer</h3><p>Our probability-weighted DCF valued Ferrari at €195.40 a share, against a market price of €381, and even the best case of our sensitivity grid sat 21% below it. We recommended selling about 4% of the stake at a small discount to the market price, raising about €2.5bn.</p></div><div><h3>My thoughts</h3><p>About 80% of the value sat in the terminal value, so the discount rate and long-term growth mattered more than any operating forecast. The reverse DCF taught me the most: it turned the question into what you would have to believe to pay €381.</p></div><div class="role"><h3>My role</h3><p>Group member, in a team of six.</p></div><div class="facts"><h3>Key facts</h3><ul><li>Discount rate of 7.87% (risk-free 3.25%, equity premium 5.5%, beta 0.84, no net debt) and long-term growth of 2.5%</li><li>Three scenarios weighted 25%, 50% and 25%: bear €168.62, base €194.71, bull €223.56 a share</li><li>Peer cross-check: luxury EV/EBIT of 21.3 times gives €257, and P/E of 33.2 times gives €298</li><li>Reverse DCF: the market price implies about 5.4% growth forever, or an exit multiple of 23.1 times against 10.3 in our model</li><li>About 78% of the value sits in the terminal value</li><li>Recommendation: sell about 7 million shares at about €362, raising about €2.5bn</li></ul></div></div>
+    </details>
+    <details class="case" id="uk-fire" data-c="value">
+      <summary><div><h2>UK fire and security acquisitions</h2><span class="tag">M&amp;A screening</span><span class="tag">Solo</span></div><p class="ctx">A case study for a growth role at an M&amp;A firm that helps owners of UK businesses sell: finding owner-managed fire and security firms ready to sell.</p><span class="tog" aria-hidden="true"><i class="ti ti-plus"></i></span></summary>
+      <div class="body"><figure class="cimg"><img src="img/cases/uk.jpg" alt="The screen, from every firm in the sector to a shortlist of five. No company or owner names shown." width="1600" height="900" loading="lazy"><figcaption>The screen, from every firm in the sector to a shortlist of five. No company or owner names shown.</figcaption></figure><div><h3>The question</h3><p>Which owner-managed UK fire and security maintenance firms are likely to sell, and fit a value range of £0.5m to £10m?</p></div><div><h3>My answer</h3><p>I screened 1,228 active firms using Companies House data: long-established, owned by individuals nearing retirement age, with no obvious successor and stable accounts. That left 12 qualified targets and a shortlist of five, each estimated at about £0.5m to £1.5m, with a plan to run the same filters across a dozen similar compliance sectors.</p></div><div><h3>My thoughts</h3><p>Public filings got me to a shortlist, but not to the two things that matter most: true profit and whether the owner wants to sell. That is why I treated revenue per head as the first number to test on a call.</p></div><div class="role"><h3>My role</h3><p>Sole author.</p></div><div class="facts"><h3>Key facts</h3><ul><li>Why this sector: private-equity-backed buyers made 70% of UK fire and security acquisitions in 2025, and servicing is a legal requirement, so revenue recurs</li><li>Filters: founded before 2005, owned by individuals born 1966 or earlier, no younger successor director, 10 or more staff and stable net assets, no sale news</li><li>Value estimate: staff × £120k revenue per head × 12% margin × 3 to 5 times</li><li>Honest caveat: none of the targets discloses turnover, so the profit figures are estimates to test on a call</li><li>Next step: the same filters across about 12 similar compliance sectors, to reach 500 targets</li></ul></div></div>
+    </details>
+    <p class="empty" id="empty" hidden>No case studies in this group yet.</p>
+  </section>
+  <nav class="pager" aria-label="Other sections"><a class="pg prev" href="ventures.html" style="--pg-bg:#16465f;--pg-fg:#dcecf5;--pg-muted:#a9cbe0"><span class="go" aria-hidden="true"><i class="ti ti-arrow-left"></i></span><span class="txt"><small>Previous section</small><b>Ventures</b></span></a><a class="pg next" href="modelling.html" style="--pg-bg:#0e1513;--pg-fg:#d7efe6;--pg-muted:#9cc7b8"><span class="go" aria-hidden="true"><i class="ti ti-arrow-right"></i></span><span class="txt"><small>Next section</small><b>Trading and modelling</b></span></a></nav>
+</main>
+
+<footer>
+  <span>© 2026 Charles Penn</span>
+  <a href="index.html#contact">Contact</a>
+</footer>
+
+<script>
+(() => {
+  const btns = [...document.querySelectorAll('#filters button')], cases = [...document.querySelectorAll('.case')], empty = document.getElementById('empty');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    let n = 0;
+    cases.forEach(c => { const show = b.dataset.f === 'all' || c.dataset.c === b.dataset.f; c.hidden = !show; if (show) n++; });
+    empty.hidden = n > 0;
+  }));
+})();
+</script>
+<script>
+// open a case straight from a link such as case-studies.html#ferrari
+(() => { const open = () => { const d = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView({block: 'start'}); } };
+  open(); addEventListener('hashchange', open); })();
+</script>
+<script>
+// only one case open at a time: opening one closes the others
+document.querySelectorAll('details.case').forEach(d => d.addEventListener('toggle', () => {
+  if (d.open) document.querySelectorAll('details.case[open]').forEach(o => { if (o !== d) o.open = false; });
+}));
+</script>
+</body>
+</html>

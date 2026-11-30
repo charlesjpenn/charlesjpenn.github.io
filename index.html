@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charles Penn · AI tools for real business problems</title>
+<meta name="description" content="Charles Penn builds AI tools that solve real business problems. Former executive search consultant and IE Master in Management student.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" rel="stylesheet">
+<style>
+:root{
+  --canvas:#ffffff; --ink:#17171c; --ink-2:#55565f; --muted:#75758a; --rule:#d9d9dd;
+  --green:#003c33; --green-2:#0d5c4e; --green-wash:#edf6f2; --on-green:#ffffff; --on-green-2:#a8cfc4;
+  --f-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Switzer",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --r-lg:22px; --r-sm:8px; --pill:999px;
+  --side:clamp(16px,4vw,56px); --max:1240px;
+  --nav:68px; --types:56px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:84px}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{background:var(--canvas);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;letter-spacing:-.03em;line-height:1;text-wrap:balance}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--pill);z-index:100}
+.skip:focus{left:16px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--side)}
+.ti{font-size:1.1em;line-height:1;vertical-align:-.12em}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:var(--pill);font-family:var(--f-body);font-weight:500;font-size:16px;white-space:nowrap;transition:background-color .2s,color .2s,transform .2s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:var(--green)}
+.btn-white{background:#fff;color:var(--green)}.btn-white:hover{background:var(--green-wash)}
+.btn-text{padding:0 4px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
+.btn .ti{transition:transform .25s var(--ease)}
+.btn:hover .ti-arrow-down{transform:translateY(3px)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgb(255 255 255/.88);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px)}
+.nav .wrap{height:var(--nav);display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:16px}
+.brand svg{width:28px;height:28px}
+.menu{display:flex;gap:32px;font-size:15.5px}
+.menu a{color:var(--ink-2);transition:color .2s}.menu a:hover{color:var(--ink)}
+.nav .btn{justify-self:end;height:40px;padding:0 18px;font-size:15px}
+
+/* hero: green band with the project network */
+.hero{position:relative;background:var(--green);color:var(--on-green);overflow:hidden;min-height:max(560px,calc(100dvh - var(--nav)));display:grid;align-items:center}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .inner{position:relative;padding:clamp(40px,6vw,96px) var(--side);max-width:min(860px,62%);pointer-events:none}
+.hero .inner a{pointer-events:auto}
+.hero h1{font-size:clamp(2.3rem,3.3vw,3.4rem)}
+.hero h1 em{font-style:normal;color:var(--on-green-2)}
+.hero p{font-size:clamp(1.05rem,1.4vw,1.2rem);color:var(--on-green-2);margin-top:24px;max-width:40ch}
+.hero .ctas{display:flex;gap:16px;align-items:center;margin-top:36px;flex-wrap:wrap}
+.hero .btn-text{color:#fff}.hero .btn-text:hover{color:var(--on-green-2)}
+.hint{position:absolute;right:clamp(20px,3vw,40px);bottom:clamp(18px,2.4vw,28px);font-size:13.5px;color:var(--on-green-2);display:flex;gap:8px;align-items:center;pointer-events:none}
+.enter{opacity:0;transform:translateY(18px);animation:enter .9s var(--ease) forwards}
+.enter.d1{animation-delay:.08s}.enter.d2{animation-delay:.16s}.enter.d3{animation-delay:.6s}
+@keyframes enter{to{opacity:1;transform:none}}
+
+/* numbers */
+.numbers{margin:0}
+.numbers h3{font-family:var(--f-body);font-size:15px;font-weight:600;letter-spacing:0;color:var(--ink);padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.numbers ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.numbers li{padding:28px 24px 28px 0;border-bottom:1px solid var(--rule)}
+.numbers li:nth-child(even){padding-left:24px;border-left:1px solid var(--rule)}
+.numbers b{display:block;font-family:var(--f-display);font-weight:400;font-size:clamp(2.6rem,4.6vw,4rem);letter-spacing:-.04em;line-height:1;color:var(--green);font-variant-numeric:tabular-nums}
+.numbers span{display:block;color:var(--ink-2);font-size:15px;margin-top:12px;max-width:24ch}
+
+/* work by type */
+.sec{padding:clamp(72px,9vw,128px) 0 0}
+.sec-head{max-width:var(--max);margin:0 auto;padding:0 var(--side) 28px}
+.sec-head h2{font-size:clamp(2.2rem,4.4vw,3.75rem)}
+.sec-head p{color:var(--ink-2);font-size:18px;margin-top:16px;max-width:52ch}
+.types{position:sticky;top:var(--nav);z-index:20;border-bottom:1px solid var(--rule);background:rgb(255 255 255/.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.types .wrap{height:var(--types);display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.types .wrap::-webkit-scrollbar{display:none}
+.types button{flex:0 0 auto;font:inherit;font-size:14.5px;font-weight:500;height:36px;padding:0 16px;border-radius:var(--pill);border:1px solid var(--rule);background:#fff;color:var(--ink-2);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.types button:hover{color:var(--ink);border-color:#b9b9c0}
+.types button[aria-current=true]{background:var(--green);border-color:var(--green);color:#fff}
+.stack{padding:0}
+.card{position:relative;background:#fff;box-shadow:0 -24px 48px -28px rgb(0 30 25/.45)}
+.stack{--hold:25dvh}
+@media (min-width:769px){.card:not(:last-child){margin-bottom:var(--hold)}}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch;height:max(520px,calc(100dvh - var(--nav) - var(--types)))}
+.txt{display:flex;flex-direction:column;min-width:0;padding:clamp(32px,4.5vw,72px) clamp(24px,4vw,64px) clamp(28px,3.5vw,56px) var(--side)}
+.txt h3{font-size:clamp(2.2rem,4vw,3.6rem)}
+.txt .count{color:var(--muted);font-size:14.5px;margin-top:10px}
+.txt .desc{color:var(--ink-2);margin-top:14px;max-width:42ch;font-size:16px}
+.plist{margin-top:auto;padding-top:20px}
+.plist li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--rule)}
+.plist li a{font-weight:500;font-size:16px;display:inline-flex;gap:6px;align-items:center}
+.plist li a .ti{opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s var(--ease);color:var(--green)}
+.plist li a:hover{color:var(--green)}
+.plist li a:hover .ti{opacity:1;transform:none}
+.plist li:first-child a{font-family:var(--f-display);font-size:19px;letter-spacing:-.02em}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:var(--pill);font-size:13px;font-weight:500;border:1px solid var(--rule);color:var(--ink-2);white-space:nowrap}
+.chip.live{border-color:#9ccabd;background:var(--green-wash);color:var(--green)}
+.all{margin-top:14px;font-weight:500;color:var(--green);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;align-self:flex-start}
+.media{overflow:hidden;position:relative;display:grid;min-height:0;padding:clamp(28px,4vw,64px)!important}
+
+/* covers: each project type carries its own palette */
+.cv-nexus{background:#1e2a78;color:#e9ecff;padding:clamp(20px,3vw,36px);align-content:end}
+.cv-nexus .rings{position:absolute;right:-12%;top:-16%;width:72%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 2px #3c4bb0,0 0 0 42px #1e2a78,0 0 0 44px #3c4bb0,0 0 0 86px #1e2a78,0 0 0 88px #3c4bb0}
+.cv-nexus .rings::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#ff8a5c}
+/* picture clicker: one slide per project in the type */
+.gallery{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;min-width:0;min-height:0;overflow:hidden;outline:none}
+.gtrack{display:flex;height:100%;min-height:0;transition:transform .6s var(--ease)}
+.gtrack>.media{flex:0 0 100%;width:100%;height:100%}
+.slide-ph{align-content:end}
+.slide-ph b{font-size:clamp(2.4rem,4.6vw,4.2rem)}
+.gctrl{display:flex;align-items:center;gap:14px;padding:12px var(--side) 12px clamp(20px,3vw,40px);background:#fff;border-top:1px solid var(--rule)}
+.gctrl button{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);background:#fff;color:var(--ink);font-size:18px;cursor:pointer;display:grid;place-items:center;transition:background-color .2s,border-color .2s}
+.gctrl button:hover{background:var(--green);border-color:var(--green);color:#fff}
+.gname{flex:1;min-width:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gname small{color:var(--muted);font-weight:400;margin-left:8px;font-variant-numeric:tabular-nums}
+.gdots{display:flex;gap:6px}
+.gdots button{width:8px;height:8px;border:0;border-radius:50%;padding:0;background:var(--rule)}
+.gdots button[aria-current=true]{background:var(--green);width:20px;border-radius:4px}
+.gdots button:hover{background:var(--green-2)}
+.plist li.on a{color:var(--green)}
+.plist li.on a .ti{opacity:1;transform:none}
+.media b{position:relative;font-family:var(--f-display);font-weight:500;letter-spacing:-.05em;line-height:.88}
+.media small{position:relative;display:block;font-size:14px;margin-top:12px;opacity:.8}
+.cv-nexus b{font-size:clamp(3.2rem,6.4vw,6rem)}
+.cv-zorro{background:#8f3a1c;color:#ffe9dd;padding:clamp(20px,3vw,36px);align-content:center}
+.cv-zorro b{font-size:clamp(2.2rem,4.2vw,3.6rem);line-height:.96}
+.cv-zorro b span{display:block}
+.cv-zorro b span:nth-child(2){padding-left:12%}.cv-zorro b span:nth-child(3){padding-left:24%}.cv-zorro b span:nth-child(4){padding-left:36%;color:#ffb48f}
+.cv-mandate{background:#16465f;color:#dcecf5;padding:clamp(20px,3vw,36px);align-content:end}
+.cv-mandate b{font-size:clamp(3rem,6vw,5.4rem)}
+.cv-mandate .pin{position:absolute;right:14%;top:14%;width:22%;aspect-ratio:1;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#ff8a6a;box-shadow:inset 0 0 0 clamp(14px,2vw,26px) #ff8a6a,inset 0 0 0 999px #16465f}
+.cv-strat{background:#343a46;color:#e6e8ee;padding:clamp(20px,3vw,36px);align-content:center}
+.cv-strat b{font-size:clamp(2.2rem,4.2vw,3.6rem);line-height:1}
+.cv-strat b span{display:block}
+.cv-strat b span:nth-child(2){color:#b8bfcc}.cv-strat b span:nth-child(3){color:#8a92a3}
+.cv-model{background:#0e1513;color:#d7efe6;padding:clamp(20px,3vw,36px);grid-template-rows:auto 1fr}
+.cv-model b{font-size:clamp(2.2rem,4.2vw,3.6rem)}
+.cv-model svg{width:100%;height:100%;align-self:end;min-height:120px}
+.cv-games{background:#3b1d5e;color:#ffd36b;padding:clamp(20px,3vw,36px);align-content:center;justify-items:start}
+.cv-games b{font-size:clamp(4rem,9vw,8rem)}
+.cv-games small{color:#e9ddff}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:calc(100dvh - var(--nav));margin-top:clamp(72px,9vw,128px)}
+.about-body{padding:clamp(40px,6vw,96px) var(--side) clamp(40px,6vw,96px) clamp(32px,5vw,80px);display:grid;gap:clamp(32px,4vw,56px);align-content:start}
+.about h2{font-size:clamp(2.2rem,4.4vw,3.75rem)}
+.photo{position:sticky;top:var(--nav);height:calc(100dvh - var(--nav));margin:0;background:var(--green-wash);display:grid;place-items:center;text-align:center;color:var(--green);font-size:15px;line-height:1.5}
+.photo i{display:block;font-size:44px;opacity:.6;margin-bottom:8px}
+.photo{overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 30%}   /* keeps face and shoulders in frame at any crop */
+.about .bio{margin-top:20px;max-width:40ch}
+.bio{font-size:clamp(1.05rem,1.4vw,1.2rem);line-height:1.45;color:var(--ink)}
+.ph{color:var(--green);background:var(--green-wash);border-radius:4px;padding:0 4px}
+.interests{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.interests button{font:inherit;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:var(--pill);border:1px solid var(--rule);background:#fff;color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.interests button:hover{border-color:var(--green);color:var(--green)}
+.interests button[aria-expanded=true]{background:var(--green);border-color:var(--green);color:#fff}
+.ipanel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
+.ipanel.open{grid-template-rows:1fr}
+.ipanel>div{overflow:hidden}
+.ipanel .in{margin-top:14px;padding:18px 20px;border-radius:14px;background:var(--green-wash);display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:4px 14px;align-items:start}
+.ipanel .ico{grid-row:span 2;width:40px;height:40px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:20px}
+.ipanel b{font-weight:600}
+.ipanel p{grid-column:2;color:var(--ink-2);font-size:15px}
+.ipanel .x{grid-row:1;grid-column:3;width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--ink-2);font-size:18px;cursor:pointer}
+.ipanel .x:hover{background:#fff;color:var(--ink)}
+.ipanel .act{grid-column:2;justify-self:start;margin-top:10px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:var(--pill);border:0;background:var(--green);color:#fff;font:inherit;font-size:14.5px;font-weight:500;cursor:pointer;transition:background-color .2s}
+.ipanel .act:hover{background:var(--green-2)}
+/* poetry reader: list of poems on the left, the poem set in a book serif on the right */
+.reader{position:fixed;inset:0 0 0 auto;margin:0 0 0 auto;width:min(1040px,100%);height:auto;max-height:none;max-width:none;border:0;padding:0;background:#fbfaf7;color:#1d1b18;overflow:hidden;transform:translateX(100%);transition:transform .45s var(--ease),display .45s allow-discrete,overlay .45s allow-discrete}
+.reader[open]{transform:none;display:grid;grid-template-columns:280px minmax(0,1fr)}
+@starting-style{.reader[open]{transform:translateX(100%)}}
+.reader::backdrop{background:rgb(10 20 18/.45);backdrop-filter:blur(2px)}
+.reader nav{background:var(--green);color:#fff;padding:28px 22px;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.reader nav h2{font-size:28px;margin-bottom:6px}
+.reader nav p{color:var(--on-green-2);font-size:14px;margin-bottom:18px}
+.reader nav button{font:inherit;text-align:left;background:none;border:0;color:var(--on-green-2);padding:12px 12px;border-radius:10px;cursor:pointer;font-size:15.5px;line-height:1.3;transition:background-color .2s,color .2s}
+.reader nav button:hover{color:#fff;background:rgb(255 255 255/.08)}
+.reader nav button[aria-current=true]{background:#fff;color:var(--green)}
+.reader article{overflow:auto;padding:clamp(32px,6vw,88px) clamp(24px,6vw,96px) 96px;font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.1rem,1.4vw,1.25rem);line-height:1.6}
+.reader article h3{font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:clamp(2.2rem,4vw,3.2rem);letter-spacing:-.01em;line-height:1.1;margin-bottom:8px}
+.reader article .date{font-family:var(--f-body);font-size:14px;color:var(--muted);margin-bottom:40px}
+.reader article p{margin:0 0 1.3em;max-width:38em}
+.reader .x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 12px rgb(0 0 0/.15);font-size:20px;cursor:pointer;z-index:2}
+.reader .x:hover{background:var(--green);color:#fff}
+@media (max-width:768px){
+  .reader[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .reader nav{flex-direction:row;overflow-x:auto;padding:14px 16px;gap:6px}
+  .reader nav h2,.reader nav p{display:none}
+  .reader nav button{flex:0 0 auto;white-space:nowrap;padding:8px 14px;border-radius:999px;font-size:14px}
+  .reader .x{top:auto;bottom:16px}
+}
+@media (prefers-reduced-motion:reduce){.reader{transition:none}}
+.tl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:22px 0;border-top:1px solid var(--rule)}
+.tl li:last-child{border-bottom:1px solid var(--rule)}
+.tl b{font-weight:600;font-size:17px}
+.tl .when{color:var(--muted);font-size:14.5px;text-align:right;white-space:nowrap}
+.tl p{grid-column:1/-1;color:var(--ink-2);font-size:15.5px;max-width:58ch}
+
+/* contact */
+.contact{margin-top:clamp(72px,9vw,128px);background:var(--green);color:var(--on-green);min-height:calc(100dvh - var(--nav));padding:clamp(48px,8vw,120px) var(--side) 0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:1fr auto;gap:40px clamp(32px,5vw,80px);align-items:end}
+.contact footer{grid-column:1/-1}
+.contact h2{font-size:clamp(2.4rem,5.4vw,4.6rem)}
+.contact p{color:var(--on-green-2);font-size:18px;margin-top:18px;max-width:38ch}
+.clinks{display:grid;gap:10px}
+.clinks a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;border-radius:14px;background:var(--green-2);font-weight:500;transition:background-color .2s,transform .25s var(--ease)}
+.clinks a:hover{background:#13705f;transform:translateX(4px)}
+.clinks small{color:var(--on-green-2);font-weight:400;font-size:14px}
+.clinks .ti{font-size:20px}
+
+footer{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:80px;font-size:14.5px;color:var(--on-green-2);flex-wrap:wrap;border-top:1px solid rgb(255 255 255/.16)}
+footer a{color:#fff;font-weight:500;display:inline-flex;gap:6px;align-items:center}
+footer a:hover{color:var(--on-green-2)}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .gtrack,.ipanel{transition:none}
+  .enter,.rv{opacity:1;transform:none;animation:none;transition:none}
+  .btn,.clinks a,.btn .ti,.plist li a .ti{transition:none}
+}
+/* work panels stay side by side and snap down to 769px (narrow laptops, side panes); below that they stack */
+@media (max-width:768px){
+  .case{grid-template-columns:minmax(0,1fr);height:auto}
+  .gallery{order:-1}
+  .gtrack{aspect-ratio:16/10;height:auto}
+  .gctrl{padding:10px var(--side)}
+  .txt{padding:28px var(--side) 40px}
+  .card+.card{border-top:1px solid var(--rule)}
+  .about{grid-template-columns:1fr}
+  .photo{position:relative;top:0;height:auto;aspect-ratio:4/5;max-height:80dvh}
+  .about-body{padding:40px var(--side)}
+}
+@media (max-width:960px){
+  .menu{display:none}
+  .nav .wrap{grid-template-columns:1fr auto}
+  .hint{display:none}
+  .hero .inner{max-width:none}
+  .numbers ul{grid-template-columns:1fr 1fr}
+  .contact{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .numbers ul{grid-template-columns:1fr}
+  .numbers li,.numbers li:nth-child(even){padding:24px 0;border-left:0}
+  .tl li{grid-template-columns:1fr}
+  .tl .when{text-align:left}
+  .hero .ctas .btn-white{flex:1;justify-content:center}
+}
+.hero p,.sec-head p,.desc,.bio,.ipanel p,.tl p,.contact p{text-align:justify;text-justify:inter-word;hyphens:manual;-webkit-hyphens:manual;text-wrap:wrap}
+
+/* work cylinder: project cards on a slowly turning drum; drag or swipe changes its speed */
+.cyl-wrap{padding:0 0 clamp(48px,6vw,80px)}
+.cyl-filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:0 var(--side);margin-bottom:8px}
+.cyl-filters button{font:inherit;font-size:14.5px;font-weight:500;height:38px;padding:0 16px;border-radius:var(--pill);border:1px solid var(--rule);background:#fff;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.cyl-filters button small{font-size:12px;color:var(--ink-3,#8a8a93)}
+.cyl-filters button:hover{color:var(--ink);border-color:#b9b9c0}
+.cyl-filters button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.cyl-filters button[aria-pressed=true] small{color:#cfe6dd}
+.cyl-stage{position:relative;height:500px;perspective:1700px;perspective-origin:50% 45%;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;contain:layout paint}
+.cyl-stage::before,.cyl-stage::after{content:"";position:absolute;top:0;bottom:0;width:12%;z-index:2000;pointer-events:none}
+.cyl-stage::before{left:0;background:linear-gradient(90deg,var(--bg,#fff),rgb(255 255 255/0))}
+.cyl-stage::after{right:0;background:linear-gradient(270deg,var(--bg,#fff),rgb(255 255 255/0))}
+.cyl-stage.drag{cursor:grabbing}
+.cyl-ring{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.cyl-card{position:absolute;left:0;top:0;width:var(--cw,320px);margin-left:calc(var(--cw,320px)/-2);margin-top:-205px;height:410px;border-radius:18px;background:#fff;border:1px solid var(--rule);
+  box-shadow:0 14px 28px -20px rgb(10 20 18/.4);overflow:hidden;display:grid;grid-template-rows:176px 1fr;color:var(--ink);text-decoration:none;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform}
+.cyl-card img{width:100%;height:176px;object-fit:cover;object-position:top center;display:block;pointer-events:none;background:var(--tc)}
+.cyl-card .cb{padding:14px 18px 16px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.cyl-card .ct{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--tc);display:flex;align-items:center;gap:7px}
+.cyl-card .ct:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tc)}
+.cyl-card h3{font-family:var(--f-display,inherit);font-size:21px;font-weight:500;letter-spacing:-.01em;line-height:1.15}
+.cyl-card p{font-size:14.5px;line-height:1.45;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cyl-card .cs{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink-2)}
+.cyl-card .cs span{border:1px solid var(--rule);border-radius:999px;padding:3px 10px}
+.cyl-card .cs i{font-size:18px;color:var(--green)}
+.cyl-card:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.cyl-hint{text-align:center;font-size:14px;color:var(--ink-2);margin-top:6px;display:flex;gap:8px;justify-content:center;align-items:center;padding:0 var(--side)}
+@media (max-width:600px){.cyl-filters{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.cyl-filters::-webkit-scrollbar{display:none}.cyl-filters button{flex:0 0 auto}.cyl-hint{font-size:13px}.cyl-stage{height:500px}.cyl-card{--cw:250px;height:390px;margin-top:-195px;grid-template-rows:160px 1fr}.cyl-card img{height:160px}.cyl-card h3{font-size:19px}}
+.cyl-card .cm{font-size:13.5px;font-weight:600;line-height:1.35;color:var(--green);background:var(--green-wash,#e7f3ee);border-radius:8px;padding:7px 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cyl-card.hasm p{-webkit-line-clamp:2}.cyl-card .cm[hidden]{display:none}
+.cyl-card .cb>*{flex-shrink:0}
+@media (max-width:600px){.cyl-card{height:420px;margin-top:-210px}.cyl-stage{height:520px}}
+.cyl-card,.cyl-card *{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Charles Penn, home">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#003c33"/><path d="M8 19.5V8.5h4.2c2.4 0 3.8 1.3 3.8 3.4s-1.4 3.4-3.8 3.4H10.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="19" r="1.8" fill="#a8cfc4"/></svg>
+      Charles Penn
+    </a>
+    <nav class="menu" aria-label="Main"><a href="#work">Work</a><a href="case-studies.html">Case studies</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <a class="btn btn-ink" href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="inner">
+    <h1 id="hero-title" class="enter">I find the business problem, then build <em>the tool that fixes it.</em></h1>
+    <p class="enter d1">Former executive search consultant and IE Master in Management student, building working AI tools with Claude.</p>
+    <div class="ctas enter d2">
+      <a class="btn btn-white" href="#work">See my work <i class="ti ti-arrow-down" aria-hidden="true"></i></a>
+      <a class="btn btn-text" href="#contact">Contact</a>
+    </div>
+  </div>
+  <p class="hint enter d3" aria-hidden="true"><i class="ti ti-pointer"></i>Each point is a project. Click one.</p>
+</section>
+
+<section class="sec" id="work" aria-labelledby="work-title">
+  <div class="sec-head">
+    <h2 id="work-title" class="rv">Work, by type</h2>
+    <p class="rv">Six kinds of project, from tools in daily use at a search firm to games. Every demo uses sample data.</p>
+  </div>
+  <div class="cyl-wrap">
+    <div class="cyl-filters" id="cylFilters" role="group" aria-label="Filter projects by type"></div>
+    <div class="cyl-stage" id="cylStage" role="region" aria-roledescription="carousel" aria-label="Projects">
+      <div class="cyl-ring" id="cylRing"></div>
+    </div>
+    <p class="cyl-hint" aria-hidden="true"><i class="ti ti-hand-move"></i> Drag or swipe to spin it faster or slower. Click a project for the full breakdown.</p>
+  </div>
+</section>
+
+<section id="about" aria-labelledby="about-title">
+  <div class="about">
+    <figure class="photo">
+      <img src="img/charles.jpg" width="1024" height="1536" alt="Charles Penn presenting on stage" loading="lazy" decoding="async">
+    </figure>
+    <div class="about-body">
+    <div>
+      <h2 id="about-title" class="rv">About</h2>
+      <p class="bio rv">I’m a former consultant at Stratalegal, a London legal executive search firm, where I joined the million-dollar biller club within 11 months. I’m now finishing a Master in Management and Strategy at IE Business School and building AI tools for the problems I ran into, some of which the team there now uses.</p>
+      <div class="rv">
+        <div class="interests" id="interests" aria-label="Interests, select one to read more"></div>
+        <div class="ipanel" id="ipanel" role="region" aria-live="polite"><div></div></div>
+      </div>
+    </div>
+    <ul class="tl">
+      <li class="rv"><b>IE Business School</b><span class="when">to Dec 2026</span><p>Master in Management and Strategy. Invited to join Beta Gamma Sigma.</p></li>
+      <li class="rv"><b>Stratalegal</b><span class="when">Former consultant</span><p>Partner-level legal executive search at a London firm.</p></li>
+      <li class="rv"><b>Zaxon Capital</b><span class="when">Family office</span><p>DCF modelling and portfolio management.</p></li>
+      <li class="rv"><b>Cardiff University</b><span class="when">BSc, 2:1</span><p>Politics and Economics. President of the Trading and Finance Society.</p></li>
+    </ul>
+  <div class="numbers">
+    <h3 class="rv">Track record</h3>
+    <ul>
+      <li class="rv"><b data-count="65" data-suffix="%">65%</b><span>of new mandates originated in my first six months at Stratalegal</span></li>
+      <li class="rv"><b data-count="1" data-prefix="$" data-suffix="m">$1m</b><span>collected billings in 11 months, at 100% collection</span></li>
+      <li class="rv"><b data-count="3.8" data-decimals="1" data-suffix="+">3.82</b><span>GPA, Master in Management and Strategy at IE</span></li>
+      <li class="rv"><b data-count="800" data-suffix="%">800%</b><span>membership growth as president of Cardiff’s Trading and Finance Society</span></li>
+    </ul>
+  </div>
+  </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div>
+    <h2 id="contact-title">Have a problem worth solving?</h2>
+    <p>Happy to talk through any of the projects here in more detail, or to help with your own project needs.</p>
+  </div>
+  <div class="clinks">
+    <a href="mailto:charles.penn@student.ie.edu"><span>Email <small>charles.penn@student.ie.edu</small></span><i class="ti ti-mail" aria-hidden="true"></i></a>
+    <a href="https://www.linkedin.com/in/charles-penn/" rel="noopener">LinkedIn<i class="ti ti-brand-linkedin" aria-hidden="true"></i></a>
+    <a href="Charles-Penn-CV.pdf" download="Charles Penn CV.pdf">Download CV <small>PDF, one page</small><i class="ti ti-download" aria-hidden="true"></i></a>
+  </div>
+  <footer>
+    <span>© 2026 Charles Penn</span>
+    <a class="portal-link" href="original/">Play the original RPG version <i class="ti ti-device-gamepad-2" aria-hidden="true"></i></a>
+  </footer>
+</section>
+</main>
+
+<dialog class="reader" id="reader" aria-labelledby="poem-title">
+  <button type="button" class="x" aria-label="Close poems"><i class="ti ti-x" aria-hidden="true"></i></button>
+  <nav aria-label="Poems"><h2>Poems</h2><p>Narrative poems about ordinary places and the people in them.</p><div id="poemList" style="display:contents"></div></nav>
+  <article id="poem" aria-live="polite"></article>
+</dialog>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cards = [...document.querySelectorAll('#stack .card')];
+  const typeBtns = [...document.querySelectorAll('#typeNav button')];
+  const navH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav')) + parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--types'));
+  const slot = i => navH();   // every panel pins right under the type bar; the next one slides fully over it
+
+  /* reveal on enter */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.rv').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
+
+  /* count up once: the four results are the first thing read under the hero */
+  const fmt = (el, v) => { el.textContent = (el.dataset.prefix || '') + v.toFixed(+(el.dataset.decimals || 0)) + (el.dataset.suffix || ''); };
+  const counter = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, end = +el.dataset.count, t0 = performance.now();
+    const step = t => { const p = Math.min(1, (t - t0) / 1400); fmt(el, end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); counter.unobserve(el);
+  }), { threshold: .6 });
+  if (!reduce) document.querySelectorAll('[data-count]').forEach(el => counter.observe(el));
+
+  /* type selection (used by the hero network): pick a type on the work cylinder and scroll to it */
+  const jumpTo = i => { window.cylSelect?.(i); document.getElementById('work').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
+
+  /* hero network: each labelled point is a project; hover lights up its links, click jumps to its type */
+  const hero = document.querySelector('.hero'), cv = document.getElementById('net'), ctx = cv.getContext('2d');
+  const projects = [['Nexus',2],['Say vs. Build',0],['RateIntel',0],['Outreach engine',0],['Gimnasio Zorro',1],['Job agent',1],['Case Coach',1],['Mandate',2],['Zeuz',2],['Northstar',2],['Denza',3],['Pegassi',3],['Price scanner',4],['Valuation Academy',5]];
+  let W = 0, H = 0, nodes = [], mouse = { x: -1e4, y: -1e4 }, hover = null, running = false;
+  const labelsOn = () => W > 760;
+  function build() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // each project gets a home spot on a loose staggered grid and drifts only a little around it,
+    // so labels never collide and never leave the band
+    const wide = labelsOn();
+    const area = wide ? { x0: W * .6, x1: W * .96 - 120, y0: H * .1, y1: H * .82 } : { x0: 24, x1: W - 24, y0: 24, y1: H - 24 };
+    const cols = wide ? ((area.x1 - area.x0) > 300 ? 2 : 1) : 3, rows = Math.ceil(projects.length / cols);   // one column when the space is too narrow for two labels side by side
+    const cw = (area.x1 - area.x0) / cols, rh = (area.y1 - area.y0) / rows;
+    nodes = projects.map(([name, type], i) => {
+      const c = i % cols, r = Math.floor(i / cols);
+      const hx = area.x0 + cw * (c + .5) + (r % 2 ? cw * .22 : -cw * .22) + (Math.random() - .5) * cw * .2;
+      const hy = area.y0 + rh * (r + .5) + (Math.random() - .5) * rh * .15;
+      const roam = Math.min(26, rh * .18);   // stays well inside its row, so neighbours never touch
+      return { name, type, x: hx, y: hy, vx: (Math.random() - .5) * 20, vy: (Math.random() - .5) * 20, r: 3.6,
+               box: { x0: hx - roam, x1: hx + roam, y0: hy - roam, y1: hy + roam } };
+    });
+    const extra = Math.round(Math.min(70, W * H / 15000));
+    for (let i = 0; i < extra; i++) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * 24, vy: (Math.random() - .5) * 24, r: 1.5, box: { x0: 0, x1: W, y0: 0, y1: H } });
+  }
+  let last = 0;
+  function draw(now = 0) {
+    const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;   // seconds since last frame, so speed is the same at 60Hz and 120Hz
+    ctx.clearRect(0, 0, W, H);
+    const L = 150, near = 190;
+    for (const n of nodes) {
+      if (!reduce && n !== hover) {
+        // near the cursor, points ease almost to a stop so they are easy to click
+        const d = Math.hypot(mouse.x - n.x, mouse.y - n.y);
+        const k = d < near ? .08 + .92 * (d / near) ** 2 : 1;
+        n.x += n.vx * k * dt; n.y += n.vy * k * dt;
+      }
+    }
+    // firm edges: a point that reaches its area's edge is put back inside and heads inwards
+    for (const n of nodes) {
+      const b = n.box;
+      if (n.x < b.x0) { n.x = b.x0; n.vx = Math.abs(n.vx); } else if (n.x > b.x1) { n.x = b.x1; n.vx = -Math.abs(n.vx); }
+      if (n.y < b.y0) { n.y = b.y0; n.vy = Math.abs(n.vy); } else if (n.y > b.y1) { n.y = b.y1; n.vy = -Math.abs(n.vy); }
+    }
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d > L) continue;
+      const lit = Math.hypot(mouse.x - (a.x + b.x) / 2, mouse.y - (a.y + b.y) / 2) < near;
+      const same = hover && a.name && b.name && a.type === hover.type && b.type === hover.type;
+      ctx.strokeStyle = same ? 'rgba(255,255,255,.85)' : `rgba(168,207,196,${(1 - d / L) * (lit ? .7 : .28)})`;
+      ctx.lineWidth = same ? 1.4 : 1;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    ctx.font = '500 13px Switzer, system-ui, sans-serif';
+    for (const n of nodes) {
+      const isHover = hover === n, kin = hover && n.name && n.type === hover.type;
+      ctx.fillStyle = n.name ? (isHover || kin ? '#ffffff' : '#a8cfc4') : 'rgba(168,207,196,.55)';
+      ctx.beginPath(); ctx.arc(n.x, n.y, isHover ? 6 : n.r, 0, Math.PI * 2); ctx.fill();
+      if (n.name && labelsOn()) {
+        ctx.fillStyle = isHover || kin ? '#ffffff' : 'rgba(255,255,255,.62)';
+        ctx.fillText(n.name, n.x + 10, n.y + 4);
+      }
+    }
+  }
+  const loop = t => { if (!running) return; draw(t); requestAnimationFrame(loop); };
+  const start = () => { if (running || reduce) return; running = true; last = 0; requestAnimationFrame(loop); };
+  const stop = () => { running = false; };
+  build(); draw();
+  new ResizeObserver(() => { build(); draw(); }).observe(hero);
+  new IntersectionObserver(([e]) => e.isIntersecting && !document.hidden ? start() : stop()).observe(hero);
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  hero.addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+    // hit area covers the dot and its label
+    ctx.font = '500 13px Switzer, system-ui, sans-serif';
+    hover = nodes.find(n => {
+      if (!n.name) return false;
+      if (Math.hypot(n.x - mouse.x, n.y - mouse.y) < 22) return true;
+      if (!labelsOn()) return false;
+      const w = ctx.measureText(n.name).width;
+      return mouse.x > n.x - 6 && mouse.x < n.x + 16 + w && mouse.y > n.y - 14 && mouse.y < n.y + 12;
+    }) || null;
+    hero.style.cursor = hover ? 'pointer' : '';
+    if (reduce) draw();
+  });
+  hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -1e4; hover = null; hero.style.cursor = ''; if (reduce) draw(); });
+  hero.addEventListener('click', e => { if (hover && !e.target.closest('a')) jumpTo(hover.type); });
+
+  /* work cylinder: cards sit on a drum that turns slowly; dragging, swiping or a sideways trackpad scroll adds speed,
+     and it eases back to its drift. Only the front half of the drum is drawn. */
+  (() => {
+    const DATA = [{"t": 0, "n": "Outreach engine", "d": "A script that turns an hour of outreach emails into under 5 minutes.", "s": "In use", "img": "img/projects/outreach-engine.jpg", "h": "stratalegal.html#outreach-engine", "m": "1 hour+ of outreach cut to under 5 minutes", "thumb": "img/cyl/outreach-engine.jpg"}, {"t": 0, "n": "CV Generator", "d": "Turns rough notes on a partner into a client-ready confidential CV, and checks it before it goes out.", "s": "In use", "img": "img/projects/cv-generator.jpg", "h": "stratalegal.html#cv-generator", "m": "Full partner packs from hours or days to about 30 minutes", "thumb": "img/cyl/cv-generator.jpg"}, {"t": 0, "n": "Stratalegal AI Agent Library", "d": "A library of Claude agents for the team's recurring work, with an index and a handover guide so they can keep using it.", "s": "In use", "img": "img/projects/agent-library.jpg", "h": "stratalegal.html#agent-library", "m": "28 agents", "thumb": "img/cyl/agent-library.jpg"}, {"t": 0, "n": "List of Firms agent", "d": "Turns photos of handwritten meeting notes into a clean List of Firms, the live record of where each candidate has been put forward.", "s": "In use", "img": "img/projects/lof-agent.jpg", "h": "stratalegal.html#lof-agent", "m": "Research time cut from 2 to 4 hours to about 5 minutes", "thumb": "img/cyl/lof-agent.jpg"}, {"t": 0, "n": "Meeting Notes Skill", "d": "Give it a partner's name and a blank meeting-note template, and it returns a filled-in pre-meeting note.", "s": "In use", "img": "img/projects/meeting-notes.jpg", "h": "stratalegal.html#meeting-notes", "m": "Research time cut from 2 to 4 hours to about 5 minutes", "thumb": "img/cyl/meeting-notes.jpg"}, {"t": 0, "n": "Five-liner Skill", "d": "Give it a list of partner names and it returns a verified seven-line snapshot bio for each one.", "s": "In use", "img": "img/projects/five-liner.jpg", "h": "stratalegal.html#five-liner", "m": "Research time cut from 2 to 4 hours to about 5 minutes", "thumb": "img/cyl/five-liner.jpg"}, {"t": 2, "n": "Nexus", "d": "A relationship intelligence CRM that tells search consultants who to contact, and why.", "s": "Working prototype", "img": "img/projects/nexus-dashboard-v3.jpg", "h": "ventures.html#nexus", "m": "Call prep cut from about 15 minutes to about 5", "thumb": "img/cyl/nexus-dashboard-v3.jpg"}, {"t": 0, "n": "Say vs. Build", "d": "Do law firms hire the way they say they will? A tool that compares a firm’s stated priorities with the partners it actually hires.", "s": "Working prototype", "img": "img/projects/say-vs-build-v2.jpg", "h": "stratalegal.html#say-vs-build", "m": "126 statements, 93 hires verified", "thumb": "img/cyl/say-vs-build-v2.jpg"}, {"t": 0, "n": "RateIntel", "d": "What a partner bills, estimated from public court records.", "s": "Working MVP", "img": "img/projects/rateintel-v2.jpg", "h": "stratalegal.html#rateintel", "m": "Billing estimates from public filings in minutes, not hours", "thumb": "img/cyl/rateintel-v2.jpg"}, {"t": 0, "n": "Partner-hire valuation model", "d": "An Excel model that puts a 3-year NPV on hiring a partner, using Markov chains to track which clients follow them.", "s": "Built", "img": "img/projects/partner-hire-model.jpg", "h": "stratalegal.html#partner-hire-model", "m": "Used to build 3-year business cases for 100+ partner opportunities", "thumb": "img/cyl/partner-hire-model.jpg"}, {"t": 1, "n": "Job application agent", "d": "A Claude Code agent that tailors my CV, writes the cover letter and fills in the application form, then stops for me to review before anything is sent.", "s": "In use", "img": "img/projects/job-agent.jpg", "h": "agents.html#job-agent", "m": "About 30 minutes per application down to about 10", "thumb": "img/cyl/job-agent.jpg"}, {"t": 1, "n": "Case Coach", "d": "A Claude Project that teaches you how to do consulting cases: you work a drill, it marks you against a model answer, and a tracker shows what to practise next.", "s": "In use", "img": "img/projects/case-coach.jpg", "h": "agents.html#case-coach", "m": "10 to 30 case drills completed and marked", "thumb": "img/cyl/case-coach.jpg"}, {"t": 1, "n": "Gimnasio Zorro", "d": "A team of AI agents that spots gym members drifting away, writes to them in the owner's voice, and checks whether they came back.", "s": "Working prototype", "img": "img/projects/gimnasio-zorro.jpg", "h": "agents.html#gimnasio-zorro", "m": "43% of members written to came back within two weeks (28 of 65)", "thumb": "img/cyl/gimnasio-zorro.jpg"}, {"t": 1, "n": "Quizmaster skill", "d": "A Claude skill that turns my course materials into a 50-question mock exam, or a case study with essay questions.", "s": "Built", "img": "img/projects/quizmaster.jpg", "h": "agents.html#quizmaster", "m": "50 exam questions per run, from my own course materials", "thumb": "img/cyl/quizmaster.jpg"}, {"t": 1, "n": "Handoff skill", "d": "Type 'handoff' and Claude turns a long chat into a plain-text briefing that a fresh session can pick up from.", "s": "Built", "img": "img/projects/handoff.jpg", "h": "agents.html#handoff", "m": "A full session summarised into 5 fixed sections", "thumb": "img/cyl/handoff.jpg"}, {"t": 1, "n": "Task Reminder", "d": "A full-stack task app that emails you a reminder before each deadline, built in May 2025.", "s": "Built", "img": "img/projects/task-reminder.jpg", "h": "agents.html#task-reminder", "thumb": "img/cyl/task-reminder.jpg"}, {"t": 2, "n": "TrophyHunter1126", "d": "My online business buying and selling rare Formula 1 Topps cards and sealed boxes, built on spotting cards priced below where the market says they should be.", "s": "Active", "img": "img/projects/trophyhunter-inventory.jpg", "h": "ventures.html#trophyhunter", "m": "20 to 50 cards and boxes bought and sold", "thumb": "img/cyl/trophyhunter-inventory.jpg"}, {"t": 2, "n": "Harmony", "d": "A family app that turns screen time into family time: parents manage each child's screen time, and healthy habits earn points, streaks and family rewards.", "s": "Built", "img": "img/projects/harmony.jpg", "h": "ventures.html#harmony", "m": "20+ parent and teacher interviews", "thumb": "img/cyl/harmony.jpg"}, {"t": 2, "n": "Mandate", "d": "A directory of London's boutique banks, funds, consultancies and law firms, showing students who works there and how to reach them.", "s": "In development", "img": "img/projects/mandate-home.jpg", "h": "ventures.html#mandate", "m": "728 real UK firms ingested from Companies House", "thumb": "img/cyl/mandate-home.jpg"}, {"t": 2, "n": "Zeuz", "d": "White-label software that gives online fitness coaches their own branded coaching app: clients, workout and meal plans, progress tracking and messaging in one place.", "s": "In development", "img": "img/projects/zeuz.jpg", "h": "ventures.html#zeuz", "thumb": "img/cyl/zeuz.jpg"}, {"t": 2, "n": "Northstar", "d": "A recruiting command centre for consulting applicants: an application tracker, scored case practice and an AI coach that sets each day's mission.", "s": "In development", "img": "img/projects/northstar.jpg", "h": "ventures.html#northstar", "m": "5 readiness scores tracked: applications, cases, commercial, networking and fit", "thumb": "img/cyl/northstar.jpg"}, {"t": 2, "n": "Scribble Letters", "d": "A student venture I ran as CEO during my A levels, making family photo frames decorated with loved ones' names in recycled Scrabble tiles.", "s": "Completed", "img": "img/projects/scribble-letters-photo.jpg", "h": "ventures.html#scribble-letters", "m": "100% return to shareholders in 12 months", "thumb": "img/cyl/scribble-letters-photo.jpg"}, {"t": 2, "n": "Symphony", "d": "Describe a job in plain English and Symphony assembles a team of AI agents to do it, then brings the work to you only when a decision is yours.", "s": "Concept", "img": "img/projects/symphony-ask.jpg", "h": "ventures.html#symphony", "m": "Library of about 250 agents, 48 live in the demo", "thumb": "img/cyl/symphony-ask.jpg"}, {"t": 2, "n": "True-total flight search", "d": "A flight search that shows the true total price, adding bag and seat fees to every fare, and ranks flights by what you will actually pay or by best value.", "s": "Concept", "img": "img/projects/airline-pricing.jpg", "h": "ventures.html#airline-pricing", "m": "6 traveller segments mapped", "thumb": "img/cyl/airline-pricing.jpg"}, {"t": 3, "n": "Denza (BYD) Spain launch", "d": "Go-to-market strategy for BYD’s premium EV brand in Spain. IE Business Impact Lab.", "s": "Case study", "img": "img/cases/denza-s5.jpg", "h": "case-studies.html#denza", "m": "Awareness target: 7% to 40% by 2028", "thumb": "img/cyl/denza-s5.jpg"}, {"t": 3, "n": "Pegassi", "d": "PraxisMMT capstone: running a car maker in a team simulation over seven years, with CEO decks and finance packs.", "s": "Case study", "img": "img/cases/pegassi-card.jpg", "h": "case-studies.html#pegassi", "m": "32.7% market share, second of four", "thumb": "img/cyl/pegassi-card.jpg"}, {"t": 3, "n": "MIMS US entry", "d": "A CEO memo on entering the US market with a medical glucose monitor. Group project.", "s": "Case study", "img": "img/cases/mims.jpg", "h": "case-studies.html#mims", "m": "70% estimated chance of FDA clearance", "thumb": "img/cyl/mims.jpg"}, {"t": 3, "n": "Can the EU lead in AI and hit its climate goals?", "d": "A 20-slide Pecha Kucha, using the data-centre company DATA4 as the proof case. Group project at emlyon business school.", "s": "Case study", "img": "img/cases/eu.jpg", "h": "case-studies.html#eu-ai", "m": "71% of EU power from clean sources", "thumb": "img/cyl/eu.jpg"}, {"t": 3, "n": "Nintendo", "d": "A strategy review of Nintendo at the end of the 8-bit era, for the Consulting Skills elective.", "s": "Case study", "img": "img/cases/nintendo.jpg", "h": "case-studies.html#nintendo", "m": "US sales peaked at 9.1M, then fell 26%", "thumb": "img/cyl/nintendo.jpg"}, {"t": 3, "n": "Ferrari valuation", "d": "A financial model and valuation of Ferrari for its largest shareholder, Exor. IE valuation elective.", "s": "Case study", "img": "img/cases/ferrari.jpg", "h": "case-studies.html#ferrari", "m": "Valued at €195 a share against €381", "thumb": "img/cyl/ferrari.jpg"}, {"t": 3, "n": "UK fire and security acquisitions", "d": "A case study for a growth role at an M&A firm that helps owners of UK businesses sell: finding owner-managed fire and security firms ready to sell.", "s": "Case study", "img": "img/cases/uk.jpg", "h": "case-studies.html#uk-fire", "m": "1,228 firms screened to a shortlist of 5", "thumb": "img/cyl/uk.jpg"}, {"t": 4, "n": "Cross-market pricing scanner", "d": "A Python tool that finds price gaps between prediction markets and other pricing sources for the same event.", "s": "Working prototype", "img": "img/projects/modelling-scanner.jpg", "h": "modelling.html#pricing-scanner", "thumb": "img/cyl/modelling-scanner.jpg"}, {"t": 4, "n": "Prediction market agent", "d": "An AI pipeline that scans prediction markets on Polymarket, researches each question, estimates its own odds, checks the risk and acts, paper trading first.", "s": "In development", "img": "img/projects/modelling-agent.jpg", "h": "modelling.html#prediction-agent", "thumb": "img/cyl/modelling-agent.jpg"}, {"t": 4, "n": "Pricing model analysis", "d": "A study of whether a game's fixed pricing can be beaten by a pricing model built on outside data.", "s": "Concept", "img": "img/projects/modelling-pricing.jpg", "h": "modelling.html#pricing-analysis", "thumb": "img/cyl/modelling-pricing.jpg"}, {"t": 5, "n": "The original RPG portfolio", "d": "The first version of this site, built as a side-scrolling fantasy RPG where you walk through my story.", "s": "Live", "img": "img/games/rpg-1.jpg", "h": "games.html#rpg-portfolio", "m": "7 chapters to walk through", "thumb": "img/cyl/rpg-1.jpg"}, {"t": 5, "n": "The Valuation Academy", "d": "A browser game that teaches company valuation from first principles, then makes you apply it as an investor buying companies.", "s": "Built", "img": "img/games/valuation-1.jpg", "h": "games.html#valuation-game", "m": "14 lessons across 12 modules", "thumb": "img/cyl/valuation-1.jpg"}, {"t": 5, "n": "Power Poker", "d": "Texas Hold’em with superpowers: 17 basic powers, 3 ultimates and Chaos Events that shake up the table.", "s": "Built", "img": "img/games/power-poker.jpg", "h": "games.html#power-poker", "m": "17 powers and 3 ultimates", "thumb": "img/cyl/power-poker.jpg"}, {"t": 5, "n": "Poker Night", "d": "A mobile-first app for home poker games: everyone joins from their own phone, and the app runs the chips and settles up at the end.", "s": "Built", "img": "img/games/poker-night.jpg", "h": "games.html#poker-night", "m": "Up to 6 players, each on their own phone", "thumb": "img/cyl/poker-night.jpg"}, {"t": 5, "n": "DEEPER", "d": "A deep-sea survival game: dive into the trench, manage oxygen and hull integrity, and bring back specimens to breed and mutate.", "s": "Built", "img": "img/games/deeper-1.jpg", "h": "games.html#deeper", "m": "5 game areas: dive, lab, collection, mutation vat, supply depot", "thumb": "img/cyl/deeper-1.jpg"}, {"t": 5, "n": "MADHOUSE", "d": "A darts roguelike with living dartboards, a growing score multiplier and a gacha-style Prize Machine.", "s": "Built", "img": "img/games/madhouse-1.jpg", "h": "games.html#madhouse", "m": "3 boards, then a boss board", "thumb": "img/cyl/madhouse-1.jpg"}];
+    const TYPES = [['Stratalegal tools','#1e2a78'],['Agents and automation','#8f3a1c'],['Ventures','#16465f'],['Strategy work','#343a46'],['Trading and modelling','#0e1513'],['Games','#3b1d5e']];
+    const stage = document.getElementById('cylStage'), ring = document.getElementById('cylRing'), filters = document.getElementById('cylFilters');
+    if (!stage) return;
+    const mobile = () => innerWidth <= 600;
+    let cards = [], step = 24, R = 800, offset = 0, vel = 0, hover = false, dragging = false, visible = true, focusTarget = null;
+    const drift = () => reduce ? 0 : -5;   // degrees a second when nobody is touching it
+
+    const build = type => {
+      const list = DATA.filter(x => type < 0 || x.t === type);
+      const cw = mobile() ? 250 : 320; step = mobile() ? 30 : 24;
+      R = Math.round((cw / 2) / Math.tan(step * Math.PI / 360)) + (mobile() ? 14 : 26);
+      const reps = Math.max(1, Math.ceil((360 / step) / list.length));   // repeat short lists so the drum closes
+      ring.replaceChildren(); cards = [];
+      for (let r = 0; r < reps; r++) list.forEach(x => {
+        const [tn, tc] = TYPES[x.t];
+        const a = document.createElement('a'); a.className = 'cyl-card'; a.href = x.h; a.style.setProperty('--tc', tc); a.draggable = false;
+        a.innerHTML = `<img src="${x.thumb || x.img}" alt="" loading="lazy" decoding="async" draggable="false" width="640" height="360"><div class="cb"><span class="ct">${tn}</span><h3></h3><p></p><strong class="cm" hidden></strong><div class="cs"><span></span><i class="ti ti-arrow-up-right" aria-hidden="true"></i></div></div>`;
+        a.querySelector('h3').textContent = x.n; if (x.m) { const m = a.querySelector('.cm'); m.textContent = x.m; m.hidden = false; a.classList.add('hasm'); } a.querySelector('p').textContent = x.d; a.querySelector('.cs span').textContent = x.s;
+        a.setAttribute('aria-label', `${x.n}. ${x.d}`);
+        if (r > 0) { a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); }
+        a.addEventListener('focus', () => { if (a.matches(':focus-visible')) focusTarget = cards.indexOf(a); });   // keyboard focus only, never a mouse click
+        ring.append(a); cards.push(a);
+      });
+      offset = 0; render();
+    };
+
+    const render = () => {
+      const span = cards.length * step;
+      cards.forEach((c, i) => {
+        let th = ((i * step + offset) % span + span) % span; if (th > span / 2) th -= span;
+        const show = Math.abs(th) < 100;
+        if (c._shown !== show) { c._shown = show; c.style.display = show ? '' : 'none'; c.style.visibility = show ? 'visible' : 'hidden'; }   // off-screen cards leave the layout entirely
+        if (!show) return;
+        c.style.transform = `translateZ(${-R}px) rotateY(${th}deg) translateZ(${R}px)`;
+        c.style.opacity = Math.max(0, Math.min(1, Math.cos(th * Math.PI / 180) * 1.35 - .1)).toFixed(3);
+        c.style.zIndex = 1000 - Math.round(Math.abs(th));
+      });
+    };
+
+    /* motion, in four states:
+       drift  - nobody is interacting: a slow turn
+       drag   - the drum follows the pointer one to one
+       coast  - after a swipe: carries on with firm friction, then settles with a card centred and stays still
+       rest   - a mouse over the drum, or a recent interaction: it brakes and holds still
+       It only goes back to drifting after IDLE ms without interaction and with the mouse away. */
+    const IDLE = 4000, DRIFT = reduce ? 0 : -6, FRICTION = 2.2, BRAKE = 12;
+    let last = performance.now(), lastTouch = -1e9, hoverSince = 0, scrolledAt = -1e9, settling = false, flung = false, settleTo = 0, lastDir = -1;
+    const touch = () => { lastTouch = performance.now(); };
+    const nearestCentre = () => { const k = Math.round(-offset / step); return -k * step; };
+    const tick = now => {
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      const hovering = hover && now - scrolledAt > 600 && !flung;   // a swipe always runs its course, even with the mouse still on the drum
+      if (!dragging) {
+        if (focusTarget != null) {   // keyboard: bring the focused card round to the front
+          const span = cards.length * step; let th = ((focusTarget * step + offset) % span + span) % span; if (th > span / 2) th -= span;
+          offset -= th * Math.min(1, dt * 6); vel = 0; if (Math.abs(th) < .2) focusTarget = null; touch();
+        } else if (hovering) {                       // rest: brake to a stop under the mouse
+          vel *= Math.exp(-BRAKE * dt); offset += vel * dt; settling = false; touch();
+        } else if (now - lastTouch < IDLE) {         // coast: pure friction, it stops wherever it stops
+          vel *= Math.exp(-FRICTION * dt); if (Math.abs(vel) < .05) { vel = 0; flung = false; } offset += vel * dt;
+        } else {                                     // drift: ease up to a slow turn
+          settling = false; vel += (DRIFT - vel) * (1 - Math.exp(-dt * 1.2)); offset += vel * dt;
+        }
+      }
+      render();
+      if (visible) requestAnimationFrame(tick);
+    };
+    new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !visible) { visible = true; last = performance.now(); requestAnimationFrame(tick); } visible = v; }).observe(stage);
+
+    // drag and swipe: the drum follows the pointer, then keeps the release speed and coasts
+    let px = 0, pt = 0, moved = 0, flick = 0, down = false;
+    const degPerPx = () => step / (mobile() ? 250 : 320);   // one card width of drag turns the drum by one card
+    stage.addEventListener('dragstart', e => e.preventDefault());       // the browser's own link and image dragging would cancel ours
+    stage.addEventListener('selectstart', e => e.preventDefault());
+    stage.addEventListener('mousedown', e => { if (e.button === 0) e.preventDefault(); });   // no native drag or selection on mouse press
+    stage.addEventListener('pointerdown', e => { down = true; dragging = true; settling = false; vel = 0; px = e.clientX; pt = performance.now(); moved = 0; flick = 0; focusTarget = null; touch(); stage.classList.add('drag'); });
+    addEventListener('pointermove', e => {
+      if (!down) return;
+      const now = performance.now(), dx = e.clientX - px, dt = Math.max(1, now - pt) / 1000;
+      if (Math.abs(dx) > 0 && moved + Math.abs(dx) > 6) stage.setPointerCapture?.(e.pointerId);
+      moved += Math.abs(dx); offset += dx * degPerPx();
+      flick = flick * .5 + (dx * degPerPx() / dt) * .5; px = e.clientX; pt = now; touch();
+    });
+    const release = () => { if (!down) return; down = false; dragging = false; stage.classList.remove('drag');
+      if (performance.now() - pt > 120) flick = 0;   // held still before letting go: no fling
+      vel = Math.max(-120, Math.min(120, flick)); flung = true; settling = false; lastDir = vel ? Math.sign(vel) : 0; touch(); };
+    addEventListener('pointerup', release); addEventListener('pointercancel', release);
+    stage.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);   // a drag is not a click
+    stage.addEventListener('wheel', e => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); settling = false; flung = true; vel = Math.max(-120, Math.min(120, vel - e.deltaX * .25)); touch(); }
+      else scrolledAt = performance.now();   // scrolling the page past the drum is not a reason to stop it
+    }, { passive: false });
+    stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; hoverSince = performance.now(); } });
+    stage.addEventListener('pointerleave', () => { hover = false; });
+    // type filters
+    const pick = t => { [...filters.children].forEach(b => b.setAttribute('aria-pressed', +b.dataset.t === t)); build(t); };
+    [[-1, 'All'], ...TYPES.map((x, i) => [i, x[0]])].forEach(([t, name]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.dataset.t = t; b.setAttribute('aria-pressed', t === -1);
+      b.innerHTML = `${name} <small>${DATA.filter(x => t < 0 || x.t === t).length}</small>`; b.onclick = () => pick(t); filters.append(b);
+    });
+    window.cylSelect = pick;
+    stage.cylAngle = () => offset;   // read-only, for testing
+    stage.cylDebug = () => ({ vel, flick, flung, settling, settleTo, lastDir, offset });
+    // diagnostics: add ?debug to the address to show the frame rate and drag lag on this machine
+    if (/[?&]debug\b/.test(location.search)) {
+      const box = document.createElement('div');
+      box.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:99999;background:#111;color:#7ee0b0;font:12px/1.5 ui-monospace,Menlo,monospace;padding:10px 12px;border-radius:10px;white-space:pre;pointer-events:none';
+      document.body.append(box);
+      let frames = 0, worst = 0, lastF = performance.now(), fps = 0, lagMax = 0, moves = 0, since = performance.now();
+      addEventListener('pointermove', () => { if (dragging) moves++; });
+      const meter = t => { const d = t - lastF; lastF = t; frames++; worst = Math.max(worst, d);
+        if (t - since > 1000) { fps = Math.round(frames * 1000 / (t - since)); frames = 0; since = t;
+          box.textContent = `frames/sec  ${fps}\nslowest     ${Math.round(worst)} ms\ndragging    ${dragging ? 'yes' : 'no'}\nmouse moves ${moves}/s\nspeed       ${vel.toFixed(1)} deg/s\nbrowser     ${navigator.userAgent.match(/(Chrome|Safari|Firefox|Edg)\/[\d.]+/)?.[0] || '?'}`;
+          worst = 0; moves = 0; }
+        requestAnimationFrame(meter); };
+      requestAnimationFrame(meter);
+    }
+    let lastMobile = mobile(); addEventListener('resize', () => { if (mobile() !== lastMobile) { lastMobile = mobile(); build(+filters.querySelector('[aria-pressed=true]').dataset.t); } });
+    build(-1); requestAnimationFrame(tick);
+  })();
+
+  /* poetry reader */
+  const reader = document.getElementById('reader'), poemList = document.getElementById('poemList'), poemEl = document.getElementById('poem');
+  let poems = null, poemOpener = null;
+  const showPoem = i => {
+    const p = poems[i];
+    [...poemList.children].forEach((b, j) => b.setAttribute('aria-current', j === i));
+    poemEl.replaceChildren();
+    const h = document.createElement('h3'); h.id = 'poem-title'; h.textContent = p.title;
+    const d = document.createElement('p'); d.className = 'date'; d.textContent = p.date;
+    poemEl.append(h, d);
+    p.stanzas.forEach(st => { const para = document.createElement('p'); st.forEach((line, k) => { if (k) para.append(document.createElement('br')); para.append(line); }); poemEl.append(para); });
+    poemEl.scrollTop = 0;
+  };
+  async function openPoems() {
+    poemOpener = document.activeElement;
+    if (!poems) {
+      try { poems = await (await fetch('poems.json')).json(); }
+      catch { poemEl.textContent = 'The poems couldn’t load. Please refresh and try again.'; reader.showModal(); return; }
+      poems.forEach((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = p.title; b.onclick = () => showPoem(i); poemList.append(b); });
+    }
+    showPoem(0);
+    reader.showModal();
+    document.body.style.overflow = 'hidden';
+  }
+  reader.querySelector('.x').addEventListener('click', () => reader.close());
+  reader.addEventListener('click', e => { const r = reader.getBoundingClientRect(); if (e.target === reader && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) reader.close(); });
+  reader.addEventListener('close', () => { document.body.style.overflow = ''; poemOpener?.focus(); });
+
+  /* interests: click one to read more */
+  const interests = [
+    ['Padel', 'ti-ball-tennis', 'A fun pastime I play whenever I can.', ''],
+    ['Chess', 'ti-chess-knight', 'My peak Elo rating is 1451.', ''],
+    ['Piano', 'ti-piano', 'I’ve reached Grade 6 on piano.', ''],
+    ['Drums', 'ti-music', 'I’ve reached Grade 4 on drums.', ''],
+    ['Guitar and songwriting', 'ti-guitar-pick', 'I play guitar and write my own songs.', ''],
+    ['Poetry', 'ti-pencil', 'I write narrative poems about ordinary places and the people in them: a watchmaker’s bench, an ice cream shop by the sea, two friends on opposite train platforms, a Thursday pint at the local.', '', 'Read my poems'],
+    ['Rugby', 'ti-ball-american-football', 'I played university rugby, and my club finished 2nd in its league.', ''],
+    ['Shooting', 'ti-target', 'I competed in the Cadet 100 and placed 51st.', ''],
+    ['Diving', 'ti-scuba-mask', 'I’m a qualified Open Water diver, I’m about to complete my Advanced Open Water, and I want to go on to become a Rescue Diver.', '']
+  ];
+  const ibox = document.getElementById('interests'), ipanel = document.getElementById('ipanel');
+  let openI = -1;
+  const showI = i => {
+    openI = openI === i ? -1 : i;
+    [...ibox.children].forEach((b, j) => b.setAttribute('aria-expanded', j === openI));
+    if (openI < 0) { ipanel.classList.remove('open'); return; }
+    const [name, icon, fact, extra, action] = interests[openI];
+    ipanel.firstElementChild.innerHTML = `<div class="in"><span class="ico"><i class="ti ${icon}" aria-hidden="true"></i></span><b></b><button type="button" class="x" aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button><p></p></div>`;
+    ipanel.querySelector('b').textContent = name;
+    const pEl = ipanel.querySelector('p'); pEl.textContent = fact + (fact && extra ? ' ' : '');
+    if (extra) { const ph = document.createElement('span'); ph.className = 'ph'; ph.textContent = extra; pEl.append(ph); }
+    ipanel.querySelector('.x').onclick = () => { showI(openI); ibox.children[i].focus(); };
+    if (action) { const a = document.createElement('button'); a.type = 'button'; a.className = 'act'; a.innerHTML = '<i class="ti ti-book" aria-hidden="true"></i>'; a.append(action); a.onclick = () => openPoems(); ipanel.querySelector('.in').append(a); }
+    ipanel.classList.add('open');
+  };
+  interests.forEach(([name, icon], i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'ipanel');
+    b.innerHTML = `<i class="ti ${icon}" aria-hidden="true"></i>`; b.append(name); b.onclick = () => showI(i); ibox.append(b);
+  });
+
+})();
+</script>
+<script src="assets/portal.js?v=5"></script>
+</body>
+</html>
