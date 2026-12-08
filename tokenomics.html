@@ -5,7 +5,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tokenomics of my AI workflows · Charles Penn</title>
-<meta name="claude:search" content="A one-page analysis applying a see, shape and prove model of AI token costs to a set of AI workflows: a six-question cost table, a speed-up bar chart, a savings timeline and an interactive return-on-AI calculator. White page with deep green bands. Also known as an AI token cost dashboard or RoAI calculator.">
+<meta name="claude:search" content="A one-page analysis applying a see, shape and prove model of AI token costs to a set of AI workflows: a headline finding, a six-question cost table, a speed-up bar chart, a three-phase savings plan and an interactive RoAI calculator. White page with deep green bands. Also known as an AI token cost dashboard or RoAI calculator.">
 <meta name="description" content="BCG's see, shape and prove model for AI token costs, applied to the AI workflows I've built: what each one costs, what I'd change, and whether it earns its keep.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,6 +50,12 @@ p{margin:0 0 1em;max-width:65ch}
 .formula .frac{display:inline-flex;flex-direction:column;align-items:center;text-align:center}
 .formula .frac span:first-child{border-bottom:1px solid var(--on-green);padding:0 6px 4px}
 .formula .frac span:last-child{padding-top:4px}
+.finding{margin-top:28px;max-width:760px;background:#fff;color:var(--ink);border-radius:var(--r-sm);padding:20px 24px}
+.finding span{display:block;font:500 14px var(--f-body);color:var(--green);margin-bottom:6px}
+.finding p{margin:0;font:500 clamp(19px,2.1vw,24px)/1.35 var(--f-display);letter-spacing:-.01em}
+.about{margin-top:28px;max-width:760px;font-size:15px;line-height:1.55;color:var(--on-green-2);border-left:2px solid var(--on-green-2);padding-left:16px}
+.about b{color:var(--on-green);font-weight:500}
+.about a{color:var(--on-green)}
 .jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .jump a{color:var(--on-green);border:1px solid rgba(255,255,255,.35);border-radius:var(--pill);padding:7px 14px;font-size:14px;text-decoration:none}
 .jump a:hover{background:var(--green-2)}
@@ -174,12 +180,13 @@ footer a{color:#fff}
     <div class="wrap">
       <h1>Tokenomics of my AI workflows</h1>
       <p class="lede">I've built AI tools that people use every week, and the question I keep coming back to isn't "can AI do this?" but "is it worth what it costs?". BCG's 2026 research on token costs gives a sharp way to answer that, so I applied it to my own work.</p>
-      <div class="formula" role="img" aria-label="Return on AI equals economic return divided by the cost of human time plus the cost of tokens">
-        <span>Return on AI =</span>
-        <span class="frac"><span>economic return</span><span>human time cost + token cost</span></span>
+      <div class="finding"><span>Finding</span><p>In my workflows, the human time spent starting, reviewing and correcting the work costs far more than the tokens. Outputs people can trust the first time do more for return on AI than cheaper models.</p></div>
+      <div class="formula" role="img" aria-label="RoAI equals economic return divided by the cost of human intelligence plus the cost of tokens">
+        <span>RoAI =</span>
+        <span class="frac"><span>economic return</span><span>cost of human intelligence + cost of tokens</span></span>
       </div>
       <nav class="jump" aria-label="On this page"><a href="#see">1 · See</a><a href="#shape">2 · Shape</a><a href="#prove">3 · Prove</a><a href="#next">Coming next</a></nav>
-      <p class="meta">Framework from BCG's 2026 token-cost series (<a href="#sources">sources</a>). The analysis, estimates and any errors are mine.</p>
+      <p class="about"><b>What this is.</b> A reflection exercise. I've taken four 2026 BCG papers on AI token costs (<a href="#sources">sources</a>) and mapped their framework onto seven AI workflows I've built, to test my own models against their thinking. The terms, the structure and the phrases in quotation marks are BCG's. The mapping, the estimates and the conclusions are mine. This is my own work and isn't affiliated with or endorsed by BCG.</p>
     </div>
   </section>
 
@@ -187,13 +194,13 @@ footer a{color:#fff}
     <div class="wrap">
       <div class="sec-head">
         <div><span class="step">The research</span><h2>Four ideas from the research</h2></div>
-        <p>My short reading of the papers. The common thread: measure what each <em>successful outcome</em> costs, not what a token costs, and count the human time around the AI as well as the bill.</p>
+        <p>My short reading of the papers. The common thread: manage the cost per successful outcome, not the cost per token, and count the cost of human intelligence as well as the cost of tokens.</p>
       </div>
       <div class="cards">
-        <div class="card"><h3>Cost per outcome</h3><p>Token prices are falling, but use is growing faster. The number to manage is what each useful result costs, once retries and human review are included.</p></div>
-        <div class="card"><h3>Four cost drivers</h3><ul><li>How widely and deeply AI is used</li><li>How heavy each task is</li><li>Context carried through agent loops</li><li>Which model, and how hard it thinks</li></ul></div>
-        <div class="card"><h3>Three kinds of spend</h3><ul><li><b>Build</b>: reusable agents and assets, closer to an investment</li><li><b>Run</b>: internal work, an operating cost</li><li><b>Product</b>: AI inside what a customer uses, a cost of sale</li></ul></div>
-        <div class="card"><h3>See, shape, prove</h3><p>First make spend visible and owned. Then cut it with four levers. Then keep only what earns its keep, and stop or shrink the rest.</p></div>
+        <div class="card"><h3>Cost per successful outcome</h3><p>Token prices are falling, but consumption is growing faster. The number to manage is the cost per successful outcome, counting the human review as well as the tokens.</p></div>
+        <div class="card"><h3>Four forces</h3><ul><li>Breadth and depth of adoption</li><li>Task intensity</li><li>Context and loops</li><li>Model mix</li></ul></div>
+        <div class="card"><h3>Three types of token cost</h3><ul><li><b>Capex</b>: tokens that build reusable capability</li><li><b>Opex</b>: tokens that run internal work</li><li><b>COGS</b>: tokens inside a product or customer interaction</li></ul></div>
+        <div class="card"><h3>See, shape, prove</h3><p>See what is happening, shape the cost, then &ldquo;either prove value or stop (or minimize) the activity.&rdquo;</p></div>
       </div>
     </div>
   </section>
@@ -202,38 +209,38 @@ footer a{color:#fff}
     <div class="wrap">
       <div class="sec-head">
         <div><span class="step">Step 1 · See</span><h2>Six questions, answered for my own tools</h2></div>
-        <p>BCG lists six questions a token dashboard should answer before anyone tries to cut cost. Here are my answers across seven workflows I've built. I don't have billing data for these, so the cost, cache and model figures are my estimates.</p>
+        <p>BCG lists six questions a token dashboard should answer before anyone tries to cut cost. Here are my answers across seven workflows I've built. I don't have billing data for these, so the volume, cost, cache and model figures are my estimates.</p>
       </div>
       <div class="qs">
-        <div class="q"><small>Which workflows use the most tokens?</small><b>Research dossiers</b><span>Multi-source research and synthesis per firm</span></div>
-        <div class="q"><small>What does a successful outcome cost?</small><b>2p to £1.50</b><span>In tokens, by workflow (estimate)</span></div>
-        <div class="q"><small>What share of spend has an owner?</small><b>7 of 7</b><span>Every workflow has a named user and an outcome</span></div>
-        <div class="q"><small>Internal cost or product cost?</small><b>1 build · 4 run · 2 product</b><span>Nexus and the gym agents are cost of sale</span></div>
-        <div class="q"><small>What share of input is cached?</small><b>About half</b><span>Fixed formats and rules repeat on every run (estimate)</span></div>
-        <div class="q"><small>How much defaults to frontier models?</small><b>2 of 7</b><span>Only where quality decides if the output is used</span></div>
+        <div class="q"><small>Which workflows consume the most tokens, and what outcomes do they produce?</small><b>Research dossiers</b><span>About £40 a month in tokens, for sourced firm dossiers (estimate)</span></div>
+        <div class="q"><small>What is the cost per successful outcome?</small><b>2p to £1.50</b><span>Token cost, by workflow (estimate)</span></div>
+        <div class="q"><small>What share of spending has an assigned owner?</small><b>7 of 7</b><span>Every workflow has an owner and an intended outcome</span></div>
+        <div class="q"><small>What is internal opex versus product COGS?</small><b>3 opex · 3 COGS</b><span>Plus 1 capex: the stored research dossiers</span></div>
+        <div class="q"><small>What percentage of input tokens is cached?</small><b>About half</b><span>Fixed formats and rules repeat on every run (estimate)</span></div>
+        <div class="q"><small>How much work defaults to frontier models?</small><b>2 of 7</b><span>Only where quality decides whether the output is used</span></div>
       </div>
       <div class="tablewrap">
         <table>
           <thead><tr>
-            <th>Workflow</th><th>Successful outcome</th><th>Token use</th><th>Token cost per success<em>estimate</em></th><th>Owner</th><th>Spend type</th><th>Input cached<em>estimate</em></th><th>Model</th>
+            <th>Workflow</th><th>Successful outcome</th><th>Runs per month<em>estimate</em></th><th>Token cost per successful outcome<em>estimate</em></th><th>Token cost per month<em>estimate</em></th><th>Owner</th><th>Cost type</th><th>Input tokens cached<em>estimate</em></th><th>Model</th>
           </tr></thead>
           <tbody>
-            <tr><td><b>Firm research dossiers</b><small>Stratalegal</small></td><td>A sourced dossier used without rework</td><td>High</td><td class="n">£1.00</td><td>Consultant team</td><td><span class="chip b">Build</span></td><td class="n">30%</td><td><span class="chip">Frontier</span></td></tr>
-            <tr><td><b>Partner packs</b><small>Stratalegal</small></td><td>A client-ready pack in the house format</td><td>High</td><td class="n">£1.50</td><td>Consultant team</td><td><span class="chip b">Run</span></td><td class="n">60%</td><td><span class="chip">Frontier</span></td></tr>
-            <tr><td><b>Meeting notes</b><small>Stratalegal</small></td><td>Notes filed in the standard format</td><td>Low</td><td class="n">5p</td><td>Each consultant</td><td><span class="chip b">Run</span></td><td class="n">50%</td><td><span class="chip">Light</span></td></tr>
-            <tr><td><b>List enrichment</b><small>Stratalegal</small></td><td>A firm list with every field filled</td><td>Medium</td><td class="n">20p</td><td>Consultant team</td><td><span class="chip b">Run</span></td><td class="n">20%</td><td><span class="chip">Light</span> plus code</td></tr>
-            <tr><td><b>Partner outreach engine</b><small>Stratalegal</small></td><td>A draft a consultant sends unchanged</td><td>Low</td><td class="n">2p</td><td>Each consultant</td><td><span class="chip b">Run</span></td><td class="n">70%</td><td><span class="chip">Light</span></td></tr>
-            <tr><td><b>Nexus note extraction</b><small>My CRM</small></td><td>A structured profile from a Word note</td><td>Medium</td><td class="n">10p</td><td>Me, as the product owner</td><td><span class="chip p">Product</span></td><td class="n">60%</td><td><span class="chip">Mid-tier</span></td></tr>
-            <tr><td><b>Gym retention agents</b><small>Madrid gym</small></td><td>A message that brings a member back</td><td>Low</td><td class="n">3p</td><td>The gym's owner</td><td><span class="chip p">Product</span></td><td class="n">70%</td><td><span class="chip">Light</span></td></tr>
+            <tr><td><b>Firm research dossiers</b><small>Stratalegal</small></td><td>A sourced dossier used without rework</td><td class="n">40</td><td class="n">£1.00</td><td class="n">£40</td><td>Consultant team</td><td><span class="chip b">Capex</span></td><td class="n">30%</td><td><span class="chip">Frontier</span></td></tr>
+            <tr><td><b>Partner packs</b><small>Stratalegal</small></td><td>A client-ready pack in the house format</td><td class="n">12</td><td class="n">£1.50</td><td class="n">£18</td><td>Consultant team</td><td><span class="chip p">COGS</span></td><td class="n">60%</td><td><span class="chip">Frontier</span></td></tr>
+            <tr><td><b>Meeting notes</b><small>Stratalegal</small></td><td>Notes filed in the standard format</td><td class="n">80</td><td class="n">5p</td><td class="n">£4</td><td>Each consultant</td><td><span class="chip b">Opex</span></td><td class="n">50%</td><td><span class="chip">Lighter</span></td></tr>
+            <tr><td><b>List enrichment</b><small>Stratalegal</small></td><td>A firm list with every field filled</td><td class="n">20</td><td class="n">20p</td><td class="n">£4</td><td>Consultant team</td><td><span class="chip b">Opex</span></td><td class="n">20%</td><td><span class="chip">Lighter</span></td></tr>
+            <tr><td><b>Partner outreach engine</b><small>Stratalegal</small></td><td>A draft a consultant sends unchanged</td><td class="n">200</td><td class="n">2p</td><td class="n">£4</td><td>Each consultant</td><td><span class="chip b">Opex</span></td><td class="n">70%</td><td><span class="chip">Lighter</span></td></tr>
+            <tr><td><b>Nexus note extraction</b><small>My CRM</small></td><td>A structured profile from a Word note</td><td class="n">60</td><td class="n">10p</td><td class="n">£6</td><td>Me, as the product owner</td><td><span class="chip p">COGS</span></td><td class="n">60%</td><td><span class="chip">Lighter</span></td></tr>
+            <tr><td><b>Gym retention agents</b><small>Madrid gym</small></td><td>A message that brings a member back</td><td class="n">300</td><td class="n">3p</td><td class="n">£9</td><td>The gym's owner</td><td><span class="chip p">COGS</span></td><td class="n">70%</td><td><span class="chip">Lighter</span></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">Costs are per successful outcome, so they include retries. They're my estimates of token cost only, not measured bills, and they leave out human time. Step 3 brings that back in.</p>
+      <p class="note">Costs are per successful outcome, so they include retries. They're my estimates of the cost of tokens only, not measured bills, and leave out the cost of human intelligence. Step 3 brings that back in.</p>
 
       <div class="chart" id="chart">
         <h3>What the time savings look like</h3>
-        <div class="sub">Speed-up multiple, before vs after. The research dossier is a range: 2 to 4 hours down to about 5 minutes.</div>
-        <div id="bars" role="img" aria-label="Bar chart of speed-up multiples: research dossiers 24 to 48 times, meeting notes 12 times, list enrichment 10 times, CV preparation 6 times."></div>
+        <div class="sub">Speed-up multiple, before vs after. Selected research tasks are a range: 2 to 4 hours down to about 5 minutes.</div>
+        <div id="bars" role="img" aria-label="Bar chart of speed-up multiples: selected research tasks 24 to 48 times, meeting notes 12 times, list enrichment 10 times, CV preparation 6 times."></div>
         <div class="axis" aria-hidden="true"><span></span><div class="ticks" id="ticks"></div></div>
         <div class="tip" id="tip" role="status"></div>
         <details class="tbl"><summary>Show as a table</summary>
@@ -246,38 +253,38 @@ footer a{color:#fff}
   <section class="band" id="shape">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="step">Step 2 · Shape</span><h2>Four levers, on a 12-month plan</h2></div>
-        <p>BCG's four levers for cutting token cost, turned into specific changes to my workflows and sequenced the way the paper suggests: quick wins first, so they pay for the bigger changes.</p>
+        <div><span class="step">Step 2 · Shape</span><h2>What I'd change if I ran them today</h2></div>
+        <p>BCG's four technical and behavioural levers, applied to my workflows, and sequenced in the paper's three phases: the quick wins fund the big rocks, and a longer tail of savings follows.</p>
       </div>
       <div class="levers">
-        <div class="lever"><span class="tag">Lever 1</span><h3>Take the model out</h3><p>Lookups, sorting, arithmetic and policy checks belong in plain code.</p></div>
-        <div class="lever"><span class="tag">Lever 2</span><h3>Route by difficulty</h3><p>Light models for routine work; frontier models only for hard reasoning.</p></div>
-        <div class="lever"><span class="tag">Lever 3</span><h3>Reuse context</h3><p>Fixed formats and rules become cacheable prefixes; outputs are stored, not rebuilt.</p></div>
-        <div class="lever"><span class="tag">Lever 4</span><h3>Build in discipline</h3><p>Short outputs by default, clear stopping rules, review where errors are costly.</p></div>
+        <div class="lever"><span class="tag">Lever 1</span><h3>Eliminate unnecessary model use</h3><p>Lookups, routing rules, arithmetic and fixed checks are &ldquo;tasks for software, APIs, or reusable skills, not AI.&rdquo;</p></div>
+        <div class="lever"><span class="tag">Lever 2</span><h3>Route by task complexity</h3><p>Lighter models for low-complexity work; &ldquo;reserve frontier models for genuinely hard reasoning.&rdquo;</p></div>
+        <div class="lever"><span class="tag">Lever 3</span><h3>Reuse context and components</h3><p>Standard instructions and formats become &ldquo;stable, cache-friendly prompt prefixes.&rdquo;</p></div>
+        <div class="lever"><span class="tag">Lever 4</span><h3>Train for token discipline</h3><p>Users learn to &ldquo;ask for the smallest useful answer,&rdquo; with output limits and clear stopping rules.</p></div>
       </div>
       <div class="timeline">
         <div class="phase">
           <span class="when">Months 1 to 3</span><h3>Quick wins</h3>
           <ul>
-            <li><b>Move list sorting and deduplication into code</b>Lever 1 · List enrichment</li>
-            <li><b>Default to concise outputs</b>Lever 4 · Notes, outreach, gym messages</li>
-            <li><b>Add stopping rules to the research agents</b>Lever 4 · Research dossiers</li>
+            <li><b>Move list sorting and deduplication into code</b>Eliminate unnecessary model use · List enrichment</li>
+            <li><b>Default to concise outputs</b>Token discipline · Notes, outreach, gym messages</li>
+            <li><b>Add clear stopping rules to the research agents</b>Token discipline · Research dossiers</li>
           </ul>
         </div>
         <div class="phase">
           <span class="when">Months 3 to 6</span><h3>Big rocks</h3>
           <ul>
-            <li><b>Cache the house format and rules as a fixed prefix</b>Lever 3 · Partner packs, outreach, Nexus</li>
-            <li><b>Route extraction to a lighter model, with a quality check</b>Lever 2 · Nexus, meeting notes</li>
-            <li><b>Tag every run with workflow, owner and outcome</b>See · All workflows</li>
+            <li><b>Raise caching by fixing the house format and rules as one stable prefix</b>Reuse context · Partner packs, outreach, Nexus</li>
+            <li><b>Use lighter models for retrieval and extraction, frontier only for synthesis</b>Route by task complexity · Research dossiers</li>
+            <li><b>Tag every workflow with owner, P&amp;L line, model and intended outcome</b>See · All workflows</li>
           </ul>
         </div>
         <div class="phase">
-          <span class="when">Months 6 to 12</span><h3>Long tail</h3>
+          <span class="when">Months 6 to 12</span><h3>The longer tail</h3>
           <ul>
-            <li><b>Store dossiers and refresh only what changed</b>Lever 3 · Research dossiers</li>
-            <li><b>Price token cost into the product</b>Product spend · Nexus, gym agents</li>
-            <li><b>Monthly review of the top token users</b>Prove · Scale, fix, rescope or stop</li>
+            <li><b>Refresh stored dossiers only where something has changed</b>Reuse context · Research dossiers</li>
+            <li><b>Manage token cost as part of gross margin</b>COGS · Partner packs, Nexus, gym agents</li>
+            <li><b>Standing review of the highest-token-consuming workflows</b>Prove · Scale up, optimise, rescope or stop</li>
           </ul>
         </div>
       </div>
@@ -287,8 +294,8 @@ footer a{color:#fff}
   <section class="band wash" id="prove">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="step">Step 3 · Prove</span><h2>Does it earn its keep?</h2></div>
-        <p>Pick a workflow and change the assumptions. Return is the cost of doing the task the old way. A run only counts if its output is used without rework, so retries and review time stay in the cost, where BCG says they belong. The verdict follows the paper: scale it, fix it, or stop it.</p>
+        <div><span class="step">Step 3 · Prove</span><h2>Prove, stop or minimise</h2></div>
+        <p>Pick a workflow and change the assumptions. I treat the economic return as what the same work cost to do by hand. Only a successful outcome counts, so the human time to initiate, review and correct the work stays in the denominator. BCG's four decisions are scale up, optimise, rescope or stop; the thresholds below are my own.</p>
       </div>
       <div class="calc">
         <div class="panel">
@@ -300,27 +307,27 @@ footer a{color:#fff}
           </select>
           <div class="field"><label for="runs">Runs per month</label><input id="runs" type="number" inputmode="decimal" min="1" step="1"></div>
           <div class="field"><label for="before">Human minutes, old way</label><input id="before" type="number" inputmode="decimal" min="1" step="1"></div>
-          <div class="field"><label for="after">Human minutes with AI<small>Starting, reviewing, fixing</small></label><input id="after" type="number" inputmode="decimal" min="0" step="1"></div>
+          <div class="field"><label for="after">Human minutes with AI<small>To initiate, review and correct</small></label><input id="after" type="number" inputmode="decimal" min="0" step="1"></div>
           <div class="field"><label for="rate">Cost of an hour of time (£)</label><input id="rate" type="number" inputmode="decimal" min="1" step="1"></div>
           <div class="field"><label for="tokens">Tokens per attempt (thousands)</label><input id="tokens" type="number" inputmode="decimal" min="1" step="10"></div>
           <div class="field"><label for="price">Blended price per million tokens (£)<small>Illustrative; set your own</small></label><input id="price" type="number" inputmode="decimal" min="0" step="0.5"></div>
           <div class="field"><label for="attempts">Attempts per output<small>Weaker models often need more</small></label><input id="attempts" type="number" inputmode="decimal" min="1" step="0.1"></div>
-          <div class="field"><label for="success">Outputs used without rework (%)</label><input id="success" type="number" inputmode="decimal" min="1" max="100" step="1"></div>
+          <div class="field"><label for="success">Successful outcomes (%)<small>Output accepted without rework</small></label><input id="success" type="number" inputmode="decimal" min="1" max="100" step="1"></div>
         </div>
         <div class="out" aria-live="polite">
-          <span class="verdict" id="verdict">Scale it</span>
+          <span class="verdict" id="verdict">Scale up</span>
           <div class="big" id="roai">–</div>
-          <div class="lab">Return on AI: value of the old way ÷ human + token cost of the new way</div>
+          <div class="lab">RoAI: economic return ÷ (cost of human intelligence + cost of tokens)</div>
           <div class="grid">
             <div><b id="cpo">–</b><span>Cost per successful outcome</span></div>
-            <div><b id="tokshare">–</b><span>Tokens as a share of that cost</span></div>
+            <div><b id="tokshare">–</b><span>Cost of tokens, as a share</span></div>
             <div><b id="hours">–</b><span>Hours freed per month</span></div>
             <div><b id="bill">–</b><span>Monthly token bill</span></div>
           </div>
           <p id="insight"></p>
         </div>
       </div>
-      <p class="note">Volumes, hourly cost and token prices are illustrative placeholders, not figures from any firm. The pattern holds across sensible inputs: human review time, not the token bill, is usually the larger cost, so making outputs trustworthy matters more than squeezing the price.</p>
+      <p class="note">Volumes, hourly cost and token prices are illustrative placeholders, not figures from any firm. Verdict thresholds are mine: Stop below 1×, Optimise below 3×, Rescope when fewer than 60% of runs succeed, otherwise Scale up.</p>
     </div>
   </section>
 
@@ -331,9 +338,9 @@ footer a{color:#fff}
         <p>This page is a snapshot built on estimates. The next step is the dashboard BCG describes, running live: a view a finance lead can check during a project to see what a team of agents is spending and whether it's paying off.</p>
       </div>
       <div class="next-grid">
-        <div class="next-card"><h3>See it as it happens</h3><p>Token spend by agent, workflow and owner, with run and build costs split out.</p></div>
-        <div class="next-card"><h3>Cost per outcome, not per call</h3><p>Every run tagged with whether its output was used, so the real unit cost is always visible.</p></div>
-        <div class="next-card"><h3>Alerts before overruns</h3><p>Budgets per workflow, with a flag when an agent loops, retries too often or defaults to the priciest model.</p></div>
+        <div class="next-card"><h3>See it as it happens</h3><p>Token spend by agent, workflow and owner, with capex, opex and COGS split out.</p></div>
+        <div class="next-card"><h3>Cost per successful outcome</h3><p>Every run tagged with whether its output was used, so the real unit cost is always visible.</p></div>
+        <div class="next-card"><h3>Alerts before token overages</h3><p>A budget per function and per workflow, with a flag when an agent loops, retries too often or defaults to a frontier model.</p></div>
       </div>
       <span class="soon">In development</span>
     </div>
@@ -343,7 +350,7 @@ footer a{color:#fff}
     <div class="wrap">
       <div class="sec-head"><div><h2>Sources</h2></div><p>All from BCG, 2026. Summaries on this page are in my own words; figures quoted are BCG's. For the two German reports I worked from the published summaries.</p></div>
       <ol>
-        <li><a href="https://www.bcg.com/publications/2026/managing-ai-token-costs">How Enterprises Can Control AI Token Costs</a>: return on AI, cost per successful outcome, the four cost drivers, the six dashboard questions, the four levers and the see, shape and prove model.</li>
+        <li><a href="https://www.bcg.com/publications/2026/managing-ai-token-costs">How Enterprises Can Control AI Token Costs</a>: return on AI, cost per successful outcome, the four forces, the six dashboard questions, the four levers and the see, shape and prove model.</li>
         <li><a href="https://www.bcg.com/publications/2026/the-era-of-token-based-competition-is-here">The Era of Token-Based Competition Is Here</a>: tokens as talent enhancers. Among 107 tech companies, the highest token-use quintile showed 16.5% median revenue growth against 5.1% for the lowest.</li>
         <li><a href="https://www.bcg.com/publications/2026/germany-three-pillars-of-token-cost-management">Token Cost Management: Three Pillars to Take Control of Token Cost</a>: behaviour, infrastructure, and how capacity is sourced and contracted.</li>
         <li><a href="https://www.bcg.com/publications/2026/germany-investing-in-ai-second-mover-advantage">The Second Mover Advantage: Why Now Is the Time to Invest in AI</a>: the window where costs have fallen but differentiation is still possible.</li>
@@ -360,7 +367,7 @@ footer a{color:#fff}
 <script>
 {
   const data=[
-    {k:"Research dossiers",v:24,hi:48,basis:"2 to 4 hours down to about 5 minutes (measured)"},
+    {k:"Research tasks",v:24,hi:48,basis:"Selected research tasks: 2 to 4 hours down to about 5 minutes"},
     {k:"Meeting notes",v:12,basis:"My task-level estimate"},
     {k:"List enrichment",v:10,basis:"My task-level estimate"},
     {k:"CV preparation",v:6,basis:"My task-level estimate"}
@@ -389,9 +396,9 @@ footer a{color:#fff}
   [0,10,20,30,40,50,60].forEach(t=>{const s=document.createElement('span'); s.style.left=(t/max*100)+'%'; s.textContent=t+'×'; ticks.appendChild(s);});
 
   const presets={
-    dossier:{runs:40,before:180,after:10,rate:35,tokens:250,price:6,attempts:1.2,success:85},
-    pack:{runs:12,before:360,after:30,rate:35,tokens:400,price:6,attempts:1.3,success:80},
-    notes:{runs:80,before:24,after:4,rate:35,tokens:20,price:1,attempts:1.1,success:95}
+    dossier:{runs:40,before:180,after:10,rate:35,tokens:140,price:5,attempts:1.2,success:85},
+    pack:{runs:12,before:360,after:30,rate:35,tokens:185,price:5,attempts:1.3,success:80},
+    notes:{runs:80,before:24,after:4,rate:35,tokens:43,price:1,attempts:1.1,success:95}
   };
   const ids=['runs','before','after','rate','tokens','price','attempts','success'];
   const el=i=>document.getElementById(i);
@@ -410,9 +417,10 @@ footer a{color:#fff}
     el('tokshare').textContent=Math.round(share*100)+'%';
     el('hours').textContent=Math.max(0,Math.round(v.runs*s*(v.before-v.after/s)/60));
     el('bill').textContent=gbp(tokCost*v.runs/s);
-    let verdict='Scale it', msg=share<0.25?'Human time is most of the cost here. Better first-time accuracy, so less review and rework, moves the return more than cheaper tokens would.':'Tokens are a big share of the cost here. Routing to a lighter model, caching the fixed prompt and cutting retries are the levers to pull.';
-    if(roai<3){verdict='Fix it';}
-    if(roai<1){verdict='Stop or rescope it'; msg='At these settings the AI version costs more than doing it by hand. BCG would stop it or rescope it.';}
+    let verdict='Scale up', msg=share<0.25?'The cost of human intelligence is most of the cost here. Fewer corrections and less review move RoAI more than cheaper tokens would.':'The cost of tokens is a big share here. Route by task complexity, reuse context and cut retries.';
+    if(roai<3){verdict='Optimise';}
+    if(s<0.6){verdict='Rescope'; msg='Too few runs produce a successful outcome. Narrow what the workflow is asked to do before spending more on it.';}
+    if(roai<1){verdict='Stop'; msg='At these settings the AI version costs more than doing the work by hand.';}
     el('verdict').textContent=verdict;
     el('insight').textContent=msg;
   }
