@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokenomics of my AI workflows · Charles Penn</title>
+<meta name="claude:search" content="A one-page analysis applying a see, shape and prove model of AI token costs to a set of AI workflows: a six-question cost table, a speed-up bar chart, a savings timeline and an interactive return-on-AI calculator. White page with deep green bands. Also known as an AI token cost dashboard or RoAI calculator.">
+<meta name="description" content="BCG's see, shape and prove model for AI token costs, applied to the AI workflows I've built: what each one costs, what I'd change, and whether it earns its keep.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#ffffff;--ink:#17171c;--ink-2:#55565f;--muted:#75758a;--rule:#d9d9dd;
+  --green:#003c33;--green-2:#0d5c4e;--green-wash:#edf6f2;--on-green:#ffffff;--on-green-2:#a8cfc4;
+  --f-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Switzer","Inter",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --r-sm:8px;--pill:999px;--side:clamp(16px,4vw,56px);--max:1240px;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 17px/1.5 var(--f-body);overflow-x:clip}
+a{color:var(--green)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.bar-row:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:var(--pill);z-index:9}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--side)}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font:500 17px var(--f-display);color:var(--ink);text-decoration:none}
+.brand svg{width:28px;height:28px}
+.menu{display:flex;gap:24px}
+.menu a{color:var(--ink-2);text-decoration:none;font-size:15px}
+.menu a:hover{color:var(--ink)}
+.btn{display:inline-block;padding:10px 18px;border-radius:var(--pill);font:500 15px var(--f-body);text-decoration:none}
+.btn-ink{background:var(--ink);color:#fff}
+h1,h2,h3{font-family:var(--f-display);font-weight:500;letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,84px)}
+h2{font-size:clamp(30px,4.4vw,52px)}
+h3{font-size:22px;letter-spacing:-.02em;line-height:1.15}
+p{margin:0 0 1em;max-width:65ch}
+.hero{background:var(--green);color:var(--on-green);padding:clamp(56px,9vw,120px) 0 clamp(48px,7vw,88px)}
+.hero .lede{font-size:clamp(18px,2vw,22px);max-width:62ch;margin-top:24px}
+.hero .meta{color:var(--on-green-2);font-size:15px;margin-top:20px}
+.hero .meta a{color:var(--on-green)}
+.formula{margin-top:32px;display:inline-flex;flex-wrap:wrap;align-items:center;gap:14px;font:400 clamp(18px,2.2vw,26px) var(--f-display);border:1px solid rgba(255,255,255,.28);border-radius:var(--r-sm);padding:16px 22px}
+.formula .frac{display:inline-flex;flex-direction:column;align-items:center;text-align:center}
+.formula .frac span:first-child{border-bottom:1px solid var(--on-green);padding:0 6px 4px}
+.formula .frac span:last-child{padding-top:4px}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.jump a{color:var(--on-green);border:1px solid rgba(255,255,255,.35);border-radius:var(--pill);padding:7px 14px;font-size:14px;text-decoration:none}
+.jump a:hover{background:var(--green-2)}
+section.band{padding:clamp(56px,8vw,104px) 0;border-bottom:1px solid var(--rule)}
+section.wash{background:var(--green-wash)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:40px}
+.sec-head p{color:var(--ink-2);margin:0}
+.step{display:inline-block;font:500 14px var(--f-body);color:var(--green);margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--rule);border-radius:var(--r-sm);padding:22px;background:#fff}
+.card h3{margin-bottom:10px}
+.card p,.card ul{color:var(--ink-2);font-size:15px;margin:0}
+.card ul{padding-left:18px}
+.card li{margin:4px 0}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.q{background:#fff;border:1px solid var(--rule);border-radius:var(--r-sm);padding:18px 20px}
+.q small{display:block;color:var(--muted);font-size:13px;margin-bottom:8px}
+.q b{display:block;font:500 clamp(26px,3vw,34px)/1.05 var(--f-display);letter-spacing:-.02em}
+.q span{display:block;color:var(--ink-2);font-size:14px;margin-top:6px}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:var(--r-sm);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:920px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:13px 14px;border-bottom:1px solid var(--rule)}
+th{font-weight:500;color:var(--muted);font-size:13px;background:#fafafa}
+th em{font-style:normal;display:block;color:var(--green);font-size:12px}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:0}
+td b{font-weight:500;color:var(--ink)}
+td{color:var(--ink-2)}
+td small{display:block;color:var(--muted);font-size:13px}
+.chip{display:inline-block;padding:2px 10px;border-radius:var(--pill);font-size:13px;border:1px solid var(--rule);color:var(--ink);white-space:nowrap}
+.chip.b{background:var(--green-wash);border-color:#cfe6dc}
+.chip.p{background:#17171c;color:#fff;border-color:#17171c}
+.note{font-size:14px;color:var(--muted);margin-top:14px;max-width:none}
+.chart{border:1px solid var(--rule);border-radius:var(--r-sm);padding:22px 22px 12px;background:#fff;margin-top:28px;position:relative}
+.chart h3{font-size:18px;margin-bottom:4px}
+.chart .sub{font-size:14px;color:var(--muted);margin-bottom:16px}
+.bar-row{display:grid;grid-template-columns:minmax(110px,220px) minmax(0,1fr);gap:14px;align-items:center;padding:7px 0}
+.bar-row .lbl{font-size:15px}
+.bar-track{position:relative;height:22px}
+.bar{position:absolute;left:0;top:3px;height:16px;background:var(--green);border-radius:0 4px 4px 0}
+.bar.ext{background:repeating-linear-gradient(135deg,#7fb3a5 0 3px,#cfe6dc 3px 6px)}
+.bar-val{position:absolute;top:0;font-size:14px;white-space:nowrap;padding-left:8px}
+.bar-row:hover .bar:not(.ext){background:var(--green-2)}
+.axis{display:grid;grid-template-columns:minmax(110px,220px) minmax(0,1fr);gap:14px;margin-top:6px}
+.axis .ticks{position:relative;height:20px;border-top:1px solid var(--rule)}
+.axis .ticks span{position:absolute;top:4px;font-size:12px;color:var(--muted);transform:translateX(-50%)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:8px 10px;border-radius:6px;max-width:260px;opacity:0;transition:opacity .12s;z-index:3}
+details.tbl{margin-top:10px;font-size:14px}
+details.tbl summary{cursor:pointer;color:var(--green)}
+.levers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:40px}
+.lever{border-top:2px solid var(--green);padding-top:14px}
+.lever h3{font-size:19px;margin-bottom:6px}
+.lever p{color:var(--ink-2);font-size:15px;margin:0}
+.lever .tag{display:inline-block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:var(--r-sm);overflow:hidden;background:#fff}
+.phase{padding:24px;border-right:1px solid var(--rule)}
+.phase:last-child{border-right:0}
+.phase .when{display:inline-block;font:500 13px var(--f-body);color:var(--on-green);background:var(--green);border-radius:var(--pill);padding:3px 12px;margin-bottom:12px}
+.phase:nth-child(2) .when{background:var(--green-2)}
+.phase:nth-child(3) .when{background:#4f8c7d}
+.phase h3{margin-bottom:12px}
+.phase ul{margin:0;padding:0;list-style:none}
+.phase li{padding:10px 0;border-top:1px solid #eeeef0;font-size:15px;color:var(--ink-2)}
+.phase li b{display:block;color:var(--ink);font-weight:500}
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}
+.panel{border:1px solid var(--rule);border-radius:var(--r-sm);padding:24px;background:#fff}
+.field{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #eeeef0}
+.field:last-child{border-bottom:0}
+.field label{font-size:15px}
+.field label small{display:block;color:var(--muted);font-size:13px}
+.field input{width:100%;font:500 16px var(--f-body);padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);min-height:44px}
+select#preset{width:100%;font:500 16px var(--f-body);padding:10px 12px;border:1px solid var(--rule);border-radius:var(--pill);margin-bottom:12px;min-height:44px;background:#fff;color:var(--ink)}
+.out{background:var(--green);color:var(--on-green);border-radius:var(--r-sm);padding:28px}
+.verdict{display:inline-block;font:500 14px var(--f-body);background:#fff;color:var(--green);border-radius:var(--pill);padding:4px 14px;margin-bottom:16px}
+.out .big{font:500 clamp(44px,6vw,72px)/1 var(--f-display);letter-spacing:-.03em}
+.out .lab{color:var(--on-green-2);font-size:14px;margin-top:6px}
+.out .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.2)}
+.out .grid b{display:block;font:500 26px var(--f-display);letter-spacing:-.02em}
+.out .grid span{color:var(--on-green-2);font-size:13px}
+.out p{color:var(--on-green-2);font-size:14px;margin:22px 0 0}
+.next{background:var(--ink);color:#fff}
+.next .sec-head p{color:#b9b9c4}
+.next .step{color:#a8cfc4}
+.next-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.next-card{border:1px solid #34343c;border-radius:var(--r-sm);padding:22px}
+.next-card h3{font-size:19px;margin-bottom:8px}
+.next-card p{color:#b9b9c4;font-size:15px;margin:0}
+.soon{display:inline-block;margin-top:28px;border:1px solid #4a4a55;border-radius:var(--pill);padding:8px 16px;font-size:14px;color:#d6d6de}
+.sources ol{padding-left:20px;margin:0}
+.sources li{margin:8px 0;color:var(--ink-2);font-size:15px}
+footer{display:flex;justify-content:space-between;gap:16px;padding:28px var(--side);background:var(--ink);color:#fff;font-size:14px;border-top:1px solid #2a2a31}
+footer a{color:#fff}
+@media (max-width:1000px){.cards,.levers{grid-template-columns:repeat(2,minmax(0,1fr))}.qs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .sec-head,.calc,.timeline,.next-grid{grid-template-columns:1fr}
+  .phase{border-right:0;border-bottom:1px solid var(--rule)}.phase:last-child{border-bottom:0}
+  .cards,.levers{grid-template-columns:1fr}
+  .menu{display:none}
+  .field{grid-template-columns:minmax(0,1fr) 100px}
+  .bar-row,.axis{grid-template-columns:104px minmax(0,1fr)}
+  .out .grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:420px){.qs{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Charles Penn, home">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#003c33"/><text x="14" y="19" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="13" fill="#fff">CP</text></svg>
+      Charles Penn
+    </a>
+    <nav class="menu" aria-label="Main"><a href="index.html#work">Work</a><a href="case-studies.html">Case studies</a><a href="index.html#about">About</a></nav>
+    <a class="btn btn-ink" href="index.html#contact">Contact</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Tokenomics of my AI workflows</h1>
+      <p class="lede">I've built AI tools that people use every week, and the question I keep coming back to isn't "can AI do this?" but "is it worth what it costs?". BCG's 2026 research on token costs gives a sharp way to answer that, so I applied it to my own work.</p>
+      <div class="formula" role="img" aria-label="Return on AI equals economic return divided by the cost of human time plus the cost of tokens">
+        <span>Return on AI =</span>
+        <span class="frac"><span>economic return</span><span>human time cost + token cost</span></span>
+      </div>
+      <nav class="jump" aria-label="On this page"><a href="#see">1 · See</a><a href="#shape">2 · Shape</a><a href="#prove">3 · Prove</a><a href="#next">Coming next</a></nav>
+      <p class="meta">Framework from BCG's 2026 token-cost series (<a href="#sources">sources</a>). The analysis, estimates and any errors are mine.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="step">The research</span><h2>Four ideas from the research</h2></div>
+        <p>My short reading of the papers. The common thread: measure what each <em>successful outcome</em> costs, not what a token costs, and count the human time around the AI as well as the bill.</p>
+      </div>
+      <div class="cards">
+        <div class="card"><h3>Cost per outcome</h3><p>Token prices are falling, but use is growing faster. The number to manage is what each useful result costs, once retries and human review are included.</p></div>
+        <div class="card"><h3>Four cost drivers</h3><ul><li>How widely and deeply AI is used</li><li>How heavy each task is</li><li>Context carried through agent loops</li><li>Which model, and how hard it thinks</li></ul></div>
+        <div class="card"><h3>Three kinds of spend</h3><ul><li><b>Build</b>: reusable agents and assets, closer to an investment</li><li><b>Run</b>: internal work, an operating cost</li><li><b>Product</b>: AI inside what a customer uses, a cost of sale</li></ul></div>
+        <div class="card"><h3>See, shape, prove</h3><p>First make spend visible and owned. Then cut it with four levers. Then keep only what earns its keep, and stop or shrink the rest.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band wash" id="see">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="step">Step 1 · See</span><h2>Six questions, answered for my own tools</h2></div>
+        <p>BCG lists six questions a token dashboard should answer before anyone tries to cut cost. Here are my answers across seven workflows I've built. I don't have billing data for these, so the cost, cache and model figures are my estimates.</p>
+      </div>
+      <div class="qs">
+        <div class="q"><small>Which workflows use the most tokens?</small><b>Research dossiers</b><span>Multi-source research and synthesis per firm</span></div>
+        <div class="q"><small>What does a successful outcome cost?</small><b>2p to £1.50</b><span>In tokens, by workflow (estimate)</span></div>
+        <div class="q"><small>What share of spend has an owner?</small><b>7 of 7</b><span>Every workflow has a named user and an outcome</span></div>
+        <div class="q"><small>Internal cost or product cost?</small><b>1 build · 4 run · 2 product</b><span>Nexus and the gym agents are cost of sale</span></div>
+        <div class="q"><small>What share of input is cached?</small><b>About half</b><span>Fixed formats and rules repeat on every run (estimate)</span></div>
+        <div class="q"><small>How much defaults to frontier models?</small><b>2 of 7</b><span>Only where quality decides if the output is used</span></div>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr>
+            <th>Workflow</th><th>Successful outcome</th><th>Token use</th><th>Token cost per success<em>estimate</em></th><th>Owner</th><th>Spend type</th><th>Input cached<em>estimate</em></th><th>Model</th>
+          </tr></thead>
+          <tbody>
+            <tr><td><b>Firm research dossiers</b><small>Stratalegal</small></td><td>A sourced dossier used without rework</td><td>High</td><td class="n">£1.00</td><td>Consultant team</td><td><span class="chip b">Build</span></td><td class="n">30%</td><td><span class="chip">Frontier</span></td></tr>
+            <tr><td><b>Partner packs</b><small>Stratalegal</small></td><td>A client-ready pack in the house format</td><td>High</td><td class="n">£1.50</td><td>Consultant team</td><td><span class="chip b">Run</span></td><td class="n">60%</td><td><span class="chip">Frontier</span></td></tr>
+            <tr><td><b>Meeting notes</b><small>Stratalegal</small></td><td>Notes filed in the standard format</td><td>Low</td><td class="n">5p</td><td>Each consultant</td><td><span class="chip b">Run</span></td><td class="n">50%</td><td><span class="chip">Light</span></td></tr>
+            <tr><td><b>List enrichment</b><small>Stratalegal</small></td><td>A firm list with every field filled</td><td>Medium</td><td class="n">20p</td><td>Consultant team</td><td><span class="chip b">Run</span></td><td class="n">20%</td><td><span class="chip">Light</span> plus code</td></tr>
+            <tr><td><b>Partner outreach engine</b><small>Stratalegal</small></td><td>A draft a consultant sends unchanged</td><td>Low</td><td class="n">2p</td><td>Each consultant</td><td><span class="chip b">Run</span></td><td class="n">70%</td><td><span class="chip">Light</span></td></tr>
+            <tr><td><b>Nexus note extraction</b><small>My CRM</small></td><td>A structured profile from a Word note</td><td>Medium</td><td class="n">10p</td><td>Me, as the product owner</td><td><span class="chip p">Product</span></td><td class="n">60%</td><td><span class="chip">Mid-tier</span></td></tr>
+            <tr><td><b>Gym retention agents</b><small>Madrid gym</small></td><td>A message that brings a member back</td><td>Low</td><td class="n">3p</td><td>The gym's owner</td><td><span class="chip p">Product</span></td><td class="n">70%</td><td><span class="chip">Light</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Costs are per successful outcome, so they include retries. They're my estimates of token cost only, not measured bills, and they leave out human time. Step 3 brings that back in.</p>
+
+      <div class="chart" id="chart">
+        <h3>What the time savings look like</h3>
+        <div class="sub">Speed-up multiple, before vs after. The research dossier is a range: 2 to 4 hours down to about 5 minutes.</div>
+        <div id="bars" role="img" aria-label="Bar chart of speed-up multiples: research dossiers 24 to 48 times, meeting notes 12 times, list enrichment 10 times, CV preparation 6 times."></div>
+        <div class="axis" aria-hidden="true"><span></span><div class="ticks" id="ticks"></div></div>
+        <div class="tip" id="tip" role="status"></div>
+        <details class="tbl"><summary>Show as a table</summary>
+          <table style="min-width:0;margin-top:10px"><thead><tr><th>Task</th><th>Speed-up</th><th>Basis</th></tr></thead><tbody id="tblbody"></tbody></table>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="shape">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="step">Step 2 · Shape</span><h2>Four levers, on a 12-month plan</h2></div>
+        <p>BCG's four levers for cutting token cost, turned into specific changes to my workflows and sequenced the way the paper suggests: quick wins first, so they pay for the bigger changes.</p>
+      </div>
+      <div class="levers">
+        <div class="lever"><span class="tag">Lever 1</span><h3>Take the model out</h3><p>Lookups, sorting, arithmetic and policy checks belong in plain code.</p></div>
+        <div class="lever"><span class="tag">Lever 2</span><h3>Route by difficulty</h3><p>Light models for routine work; frontier models only for hard reasoning.</p></div>
+        <div class="lever"><span class="tag">Lever 3</span><h3>Reuse context</h3><p>Fixed formats and rules become cacheable prefixes; outputs are stored, not rebuilt.</p></div>
+        <div class="lever"><span class="tag">Lever 4</span><h3>Build in discipline</h3><p>Short outputs by default, clear stopping rules, review where errors are costly.</p></div>
+      </div>
+      <div class="timeline">
+        <div class="phase">
+          <span class="when">Months 1 to 3</span><h3>Quick wins</h3>
+          <ul>
+            <li><b>Move list sorting and deduplication into code</b>Lever 1 · List enrichment</li>
+            <li><b>Default to concise outputs</b>Lever 4 · Notes, outreach, gym messages</li>
+            <li><b>Add stopping rules to the research agents</b>Lever 4 · Research dossiers</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <span class="when">Months 3 to 6</span><h3>Big rocks</h3>
+          <ul>
+            <li><b>Cache the house format and rules as a fixed prefix</b>Lever 3 · Partner packs, outreach, Nexus</li>
+            <li><b>Route extraction to a lighter model, with a quality check</b>Lever 2 · Nexus, meeting notes</li>
+            <li><b>Tag every run with workflow, owner and outcome</b>See · All workflows</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <span class="when">Months 6 to 12</span><h3>Long tail</h3>
+          <ul>
+            <li><b>Store dossiers and refresh only what changed</b>Lever 3 · Research dossiers</li>
+            <li><b>Price token cost into the product</b>Product spend · Nexus, gym agents</li>
+            <li><b>Monthly review of the top token users</b>Prove · Scale, fix, rescope or stop</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band wash" id="prove">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="step">Step 3 · Prove</span><h2>Does it earn its keep?</h2></div>
+        <p>Pick a workflow and change the assumptions. Return is the cost of doing the task the old way. A run only counts if its output is used without rework, so retries and review time stay in the cost, where BCG says they belong. The verdict follows the paper: scale it, fix it, or stop it.</p>
+      </div>
+      <div class="calc">
+        <div class="panel">
+          <label for="preset" class="note" style="margin:0 0 6px;display:block">Workflow</label>
+          <select id="preset">
+            <option value="dossier">Firm research dossier</option>
+            <option value="pack">Partner pack</option>
+            <option value="notes">Meeting notes</option>
+          </select>
+          <div class="field"><label for="runs">Runs per month</label><input id="runs" type="number" inputmode="decimal" min="1" step="1"></div>
+          <div class="field"><label for="before">Human minutes, old way</label><input id="before" type="number" inputmode="decimal" min="1" step="1"></div>
+          <div class="field"><label for="after">Human minutes with AI<small>Starting, reviewing, fixing</small></label><input id="after" type="number" inputmode="decimal" min="0" step="1"></div>
+          <div class="field"><label for="rate">Cost of an hour of time (£)</label><input id="rate" type="number" inputmode="decimal" min="1" step="1"></div>
+          <div class="field"><label for="tokens">Tokens per attempt (thousands)</label><input id="tokens" type="number" inputmode="decimal" min="1" step="10"></div>
+          <div class="field"><label for="price">Blended price per million tokens (£)<small>Illustrative; set your own</small></label><input id="price" type="number" inputmode="decimal" min="0" step="0.5"></div>
+          <div class="field"><label for="attempts">Attempts per output<small>Weaker models often need more</small></label><input id="attempts" type="number" inputmode="decimal" min="1" step="0.1"></div>
+          <div class="field"><label for="success">Outputs used without rework (%)</label><input id="success" type="number" inputmode="decimal" min="1" max="100" step="1"></div>
+        </div>
+        <div class="out" aria-live="polite">
+          <span class="verdict" id="verdict">Scale it</span>
+          <div class="big" id="roai">–</div>
+          <div class="lab">Return on AI: value of the old way ÷ human + token cost of the new way</div>
+          <div class="grid">
+            <div><b id="cpo">–</b><span>Cost per successful outcome</span></div>
+            <div><b id="tokshare">–</b><span>Tokens as a share of that cost</span></div>
+            <div><b id="hours">–</b><span>Hours freed per month</span></div>
+            <div><b id="bill">–</b><span>Monthly token bill</span></div>
+          </div>
+          <p id="insight"></p>
+        </div>
+      </div>
+      <p class="note">Volumes, hourly cost and token prices are illustrative placeholders, not figures from any firm. The pattern holds across sensible inputs: human review time, not the token bill, is usually the larger cost, so making outputs trustworthy matters more than squeezing the price.</p>
+    </div>
+  </section>
+
+  <section class="band next" id="next">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="step">Coming next</span><h2>A live token monitor for agent teams</h2></div>
+        <p>This page is a snapshot built on estimates. The next step is the dashboard BCG describes, running live: a view a finance lead can check during a project to see what a team of agents is spending and whether it's paying off.</p>
+      </div>
+      <div class="next-grid">
+        <div class="next-card"><h3>See it as it happens</h3><p>Token spend by agent, workflow and owner, with run and build costs split out.</p></div>
+        <div class="next-card"><h3>Cost per outcome, not per call</h3><p>Every run tagged with whether its output was used, so the real unit cost is always visible.</p></div>
+        <div class="next-card"><h3>Alerts before overruns</h3><p>Budgets per workflow, with a flag when an agent loops, retries too often or defaults to the priciest model.</p></div>
+      </div>
+      <span class="soon">In development</span>
+    </div>
+  </section>
+
+  <section class="band sources" id="sources">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Sources</h2></div><p>All from BCG, 2026. Summaries on this page are in my own words; figures quoted are BCG's. For the two German reports I worked from the published summaries.</p></div>
+      <ol>
+        <li><a href="https://www.bcg.com/publications/2026/managing-ai-token-costs">How Enterprises Can Control AI Token Costs</a>: return on AI, cost per successful outcome, the four cost drivers, the six dashboard questions, the four levers and the see, shape and prove model.</li>
+        <li><a href="https://www.bcg.com/publications/2026/the-era-of-token-based-competition-is-here">The Era of Token-Based Competition Is Here</a>: tokens as talent enhancers. Among 107 tech companies, the highest token-use quintile showed 16.5% median revenue growth against 5.1% for the lowest.</li>
+        <li><a href="https://www.bcg.com/publications/2026/germany-three-pillars-of-token-cost-management">Token Cost Management: Three Pillars to Take Control of Token Cost</a>: behaviour, infrastructure, and how capacity is sourced and contracted.</li>
+        <li><a href="https://www.bcg.com/publications/2026/germany-investing-in-ai-second-mover-advantage">The Second Mover Advantage: Why Now Is the Time to Invest in AI</a>: the window where costs have fallen but differentiation is still possible.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Charles Penn</span>
+  <a href="index.html#contact">Contact</a>
+</footer>
+
+<script>
+{
+  const data=[
+    {k:"Research dossiers",v:24,hi:48,basis:"2 to 4 hours down to about 5 minutes (measured)"},
+    {k:"Meeting notes",v:12,basis:"My task-level estimate"},
+    {k:"List enrichment",v:10,basis:"My task-level estimate"},
+    {k:"CV preparation",v:6,basis:"My task-level estimate"}
+  ];
+  const max=60, bars=document.getElementById('bars'), tip=document.getElementById('tip'), chart=document.getElementById('chart'), tb=document.getElementById('tblbody');
+  data.forEach(d=>{
+    const row=document.createElement('div'); row.className='bar-row'; row.tabIndex=0;
+    const lbl=document.createElement('span'); lbl.className='lbl'; lbl.textContent=d.k;
+    const tr=document.createElement('div'); tr.className='bar-track';
+    const b=document.createElement('div'); b.className='bar'; b.style.width=(d.v/max*100)+'%'; tr.appendChild(b);
+    let end=d.v;
+    if(d.hi){const e=document.createElement('div'); e.className='bar ext'; e.style.left='calc('+(d.v/max*100)+'% + 2px)'; e.style.width='calc('+((d.hi-d.v)/max*100)+'% - 2px)'; tr.appendChild(e); end=d.hi;}
+    const val=document.createElement('span'); val.className='bar-val'; val.style.left=(end/max*100)+'%'; val.textContent=d.hi?(d.v+'–'+d.hi+'×'):(d.v+'×'); tr.appendChild(val);
+    row.appendChild(lbl); row.appendChild(tr); bars.appendChild(row);
+    const show=()=>{tip.innerHTML='';const t=document.createElement('b');t.textContent=d.k;tip.appendChild(t);tip.appendChild(document.createElement('br'));tip.appendChild(document.createTextNode((d.hi?d.v+' to '+d.hi:d.v)+'× faster. '+d.basis));
+      const r=chart.getBoundingClientRect(), rr=row.getBoundingClientRect();
+      tip.style.left=Math.max(8,Math.min(rr.left-r.left+120, r.width-270))+'px'; tip.style.top=(rr.top-r.top-58)+'px'; tip.style.opacity=1;};
+    const hide=()=>{tip.style.opacity=0;};
+    row.addEventListener('mouseenter',show); row.addEventListener('focus',show);
+    row.addEventListener('mouseleave',hide); row.addEventListener('blur',hide);
+    const trr=document.createElement('tr');
+    [d.k,(d.hi?d.v+'–'+d.hi:d.v)+'×',d.basis].forEach(x=>{const c=document.createElement('td');c.textContent=x;trr.appendChild(c);});
+    tb.appendChild(trr);
+  });
+  const ticks=document.getElementById('ticks');
+  [0,10,20,30,40,50,60].forEach(t=>{const s=document.createElement('span'); s.style.left=(t/max*100)+'%'; s.textContent=t+'×'; ticks.appendChild(s);});
+
+  const presets={
+    dossier:{runs:40,before:180,after:10,rate:35,tokens:250,price:6,attempts:1.2,success:85},
+    pack:{runs:12,before:360,after:30,rate:35,tokens:400,price:6,attempts:1.3,success:80},
+    notes:{runs:80,before:24,after:4,rate:35,tokens:20,price:1,attempts:1.1,success:95}
+  };
+  const ids=['runs','before','after','rate','tokens','price','attempts','success'];
+  const el=i=>document.getElementById(i);
+  const gbp=x=>x>=100?'£'+Math.round(x).toLocaleString('en-GB'):x<1?Math.round(x*100)+'p':'£'+x.toFixed(2);
+  function calc(){
+    const v={}; ids.forEach(i=>{v[i]=Math.max(0,parseFloat(el(i).value)||0);});
+    const s=Math.min(Math.max(v.success,1),100)/100;
+    const oldCost=v.before/60*v.rate;
+    const tokCost=v.tokens*1000/1e6*v.price*Math.max(v.attempts,1);
+    const humanCost=v.after/60*v.rate;
+    const perOutcome=(humanCost+tokCost)/s;
+    const roai=perOutcome>0?oldCost/perOutcome:0;
+    el('roai').textContent=roai>=10?Math.round(roai)+'×':roai.toFixed(1)+'×';
+    el('cpo').textContent=gbp(perOutcome);
+    const share=perOutcome>0?tokCost/s/perOutcome:0;
+    el('tokshare').textContent=Math.round(share*100)+'%';
+    el('hours').textContent=Math.max(0,Math.round(v.runs*s*(v.before-v.after/s)/60));
+    el('bill').textContent=gbp(tokCost*v.runs/s);
+    let verdict='Scale it', msg=share<0.25?'Human time is most of the cost here. Better first-time accuracy, so less review and rework, moves the return more than cheaper tokens would.':'Tokens are a big share of the cost here. Routing to a lighter model, caching the fixed prompt and cutting retries are the levers to pull.';
+    if(roai<3){verdict='Fix it';}
+    if(roai<1){verdict='Stop or rescope it'; msg='At these settings the AI version costs more than doing it by hand. BCG would stop it or rescope it.';}
+    el('verdict').textContent=verdict;
+    el('insight').textContent=msg;
+  }
+  function load(p){const o=presets[p]; ids.forEach(i=>{el(i).value=o[i];}); calc();}
+  el('preset').addEventListener('change',e=>load(e.target.value));
+  ids.forEach(i=>el(i).addEventListener('input',calc));
+  load('dossier');
+}
+</script>
+</body>
+</html>
